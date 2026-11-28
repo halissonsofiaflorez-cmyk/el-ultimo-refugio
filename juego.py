@@ -26,7 +26,10 @@ from refugio.config import IMPASABLE_HUMANO
 from refugio.jugador import Entrada
 from refugio.mundo import ESCENAS, OBJETOS, Mundo
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):        # ejecutable de PyInstaller: logs junto al .exe
+    AQUI = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    AQUI = os.path.dirname(os.path.abspath(__file__))
 PANEL_W = 400
 BARRA_H = 98
 

@@ -6,7 +6,18 @@ ven y oyen, recuerdan evidencias, planifican rutas con **Dijkstra** o **A\*** so
 de costos, deciden por utilidad, se coordinan con alertas **recursivas** y replanifican cuando el
 entorno cambia (señuelos, barricadas, portón).
 
-## Requisitos
+## Jugar sin instalar nada (Windows)
+
+1. Descarga **`ElUltimoRefugio.exe`** desde
+   [Releases](https://github.com/halissonsofiaflorez-cmyk/el-ultimo-refugio/releases/latest).
+2. Haz doble clic. Si Windows muestra «Windows protegió su PC», pulsa **Más información → Ejecutar de
+   todas formas** (aparece porque el ejecutable no está firmado digitalmente).
+
+Los registros de cada partida se guardan en una carpeta `logs` junto al `.exe`.
+
+## Ejecutar desde el código fuente
+
+### Requisitos
 
 * Python 3.10 o superior (probado con 3.13)
 * Pygame 2.x
@@ -15,7 +26,7 @@ entorno cambia (señuelos, barricadas, portón).
 pip install -r requirements.txt
 ```
 
-## Ejecutar el juego
+### Ejecutar el juego
 
 ```bash
 python juego.py                     # semilla 7, agentes coordinados, A*
