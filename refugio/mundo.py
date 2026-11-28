@@ -227,7 +227,7 @@ class Mundo:
         self.difusiones += 1
         self.mensajes_enviados += len(enlaces)
         if alcanzados > 1:
-            self.registrar("mensaje", f"{emisor.nombre} difunde '{mensaje.tipo}' {mensaje.celda}: "
+            self.registrar("mensaje", f"{emisor.nombre} difunde alerta de {mensaje.tipo} {mensaje.celda}: "
                                       f"{alcanzados - 1} receptores (prof. ≤ {PROFUNDIDAD_ALERTA})")
         return alcanzados - 1
 

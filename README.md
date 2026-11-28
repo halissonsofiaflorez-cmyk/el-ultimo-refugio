@@ -32,26 +32,38 @@ volver al **refugio**, instalar la batería en la radio (mantener `E`) y llegar 
 mientras el portón está abierto. Se pierde si la salud llega a 0 o si los infectados derriban la
 puerta del refugio.
 
-### Controles
+### Interfaz
+
+* **Menú de inicio**: Jugar, Ver demostración (la IA controla a Mara), elegir algoritmo
+  (A\* / Dijkstra), infectados coordinados o aislados y la ciudad (semilla).
+* **Se juega con el ratón**: clic en el mapa para caminar (Mara calcula su ruta con A\*), clic sobre un
+  infectado para ver qué piensa, clic derecho para lanzar un señuelo. Todas las acciones tienen botón
+  en la barra inferior (modo de movimiento, señuelo, barricada, instalar) y en el panel (algoritmo,
+  coordinación, nodos expandidos, conos de visión, comparación en sombra, demo).
+* **Guía en pantalla**: cartel con el objetivo actual, flecha y marcador hacia él, mensajes de radio
+  del superviviente, avisos de escena, inventario con íconos y barras de salud y de la puerta.
+* La ventana se puede maximizar (se escala).
+
+### Controles de teclado (opcionales)
 
 | Tecla | Acción |
 |---|---|
 | WASD / flechas | mover |
-| Ctrl (mantener) | sigilo: lento, sin ruido, menos visible |
-| Shift (mantener) | correr: rápido, ruidoso |
-| Q o clic derecho | lanzar un señuelo sonoro donde está el cursor (máx. 10 celdas) |
+| 1 / 2 / 3 | modo sigilo / caminar / correr |
+| Ctrl / Shift (mantener) | sigilo / correr mientras se mantiene |
+| Q | apuntar un señuelo (luego clic; máx. 10 casillas) |
 | B | barricada en la celda de enfrente |
 | E (mantener) | instalar la batería junto a la radio |
-| Clic izquierdo / Tab | seleccionar un agente para el panel |
-| F1 | ayuda |
+| Tab | siguiente agente en el panel |
+| F1 / H | ayuda |
 | F2 | alternar A\* / Dijkstra en caliente |
 | F3 | alternar infectados coordinados / aislados (reinicia con la misma semilla) |
 | F4 | mostrar nodos expandidos por la última búsqueda del agente seleccionado |
 | F5 | ejecutar A\* y Dijkstra ahora sobre la consulta del agente seleccionado |
 | F6 | conos de visión de todos los infectados |
-| F7 | piloto automático (para la demostración) |
+| F7 | demostración: la IA controla a Mara |
 | F8 | comparación en sombra (cada búsqueda se repite con el otro algoritmo) |
-| P / R / N / Esc | pausa / reiniciar / nueva semilla / salir |
+| Esc o P / R / N | pausa / reiniciar / nueva ciudad |
 
 ### Panel de monitoreo
 
@@ -86,6 +98,7 @@ Los resultados quedan en `resultados/` (CSV con cada ejecución + resumen en Mar
 
 ```
 juego.py                     interfaz Pygame y panel de monitoreo
+interfaz/                    estilo, widgets (botones) y gráficos procedurales del mapa y personajes
 refugio/config.py            parámetros y umbrales
 refugio/grafo.py             grafo de costos (vértices, aristas, pesos)
 refugio/busqueda.py          Dijkstra, A*, Dijkstra de fuente única
