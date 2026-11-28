@@ -1,0 +1,48 @@
+[    0.0] escena      Escena 1 · Ciudad silenciosa
+[    0.0] radio       Mara, aquí el refugio. Necesito medicamentos, combustible y la batería del taller.
+[   12.4] plan        Z11: EXPLORAR → PERSEGUIR (ve a Mara)
+[   12.8] plan        Z15: EXPLORAR → INVESTIGAR (oyó carrera en (17, 13))
+[   13.5] plan        Z15: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   13.5] senuelo     Mara activa un señuelo sonoro (alarma) en (11, 22)
+[   13.8] plan        Z14: EXPLORAR → INVESTIGAR (oyó alarma en (11, 22))
+[   13.9] plan        Z13: EXPLORAR → INVESTIGAR (oyó carrera en (20, 16))
+[   14.2] plan        Z13: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   14.9] objeto      Mara recoge: bateria
+[   14.9] radio       ¡Bien, bateria! Faltan: medicamentos, combustible.
+[   15.1] evaluacion  Z11 perdió el rastro en (18, 16): busca alrededor
+[   15.4] ataque      Z13 muerde a Mara (salud 92)
+[   15.8] evaluacion  Z11 perdió el rastro en (17, 13): busca alrededor
+[   15.8] plan        Z11: PERSEGUIR → INVESTIGAR (oyó carrera en (21, 13))
+[   15.8] evaluacion  Z15 perdió el rastro en (21, 15): busca alrededor
+[   16.5] evaluacion  Z15 perdió el rastro en (18, 16): busca alrededor
+[   16.5] plan        Z15: PERSEGUIR → INVESTIGAR (oyó carrera en (22, 13))
+[   16.8] plan        Z6: EXPLORAR → INVESTIGAR (oyó alarma en (11, 22))
+[   16.8] evaluacion  Z14 investigó (11, 22): no encontró nada
+[   16.8] plan        Z14: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   17.1] ataque      Z13 muerde a Mara (salud 84)
+[   17.6] ataque      Z15 muerde a Mara (salud 76)
+[   17.8] plan        Z14: EXPLORAR → INVESTIGAR (oyó alarma en (11, 22))
+[   17.8] evaluacion  Z15 investigó (21, 14): no encontró nada
+[   18.1] plan        Z11: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   18.2] evaluacion  Z14 investigó (11, 22): no encontró nada
+[   18.2] plan        Z14: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   18.2] plan        Z15: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   18.3] ataque      Z13 muerde a Mara (salud 68)
+[   18.6] plan        Z4: EXPLORAR → INVESTIGAR (oyó alarma en (11, 22))
+[   18.8] ataque      Z15 muerde a Mara (salud 60)
+[   18.8] plan        Z14: EXPLORAR → INVESTIGAR (oyó alarma en (11, 22))
+[   18.9] ataque      Z11 muerde a Mara (salud 52)
+[   19.2] evaluacion  Z14 investigó (11, 22): no encontró nada
+[   19.2] plan        Z14: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   19.5] ataque      Z13 muerde a Mara (salud 44)
+[   20.0] ataque      Z15 muerde a Mara (salud 36)
+[   20.1] ataque      Z11 muerde a Mara (salud 28)
+[   20.7] ataque      Z13 muerde a Mara (salud 20)
+[   21.2] ataque      Z15 muerde a Mara (salud 12)
+[   21.3] ataque      Z11 muerde a Mara (salud 4)
+[   21.5] evaluacion  Z6 investigó (11, 22): no encontró nada
+[   21.5] plan        Z6: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   21.5] senuelo     Mara activa un señuelo sonoro (alarma) en (14, 17)
+[   21.8] plan        Z6: EXPLORAR → INVESTIGAR (oyó alarma en (14, 17))
+[   21.9] ataque      Z13 muerde a Mara (salud 0)
+[   21.9] fin         Mara fue alcanzada por los infectados.

@@ -1,0 +1,243 @@
+[    0.0] escena      Escena 1 · Ciudad silenciosa
+[    0.0] radio       Mara, aquí el refugio. Necesito medicamentos, combustible y la batería del taller.
+[    3.2] plan        Z8: EXPLORAR → PERSEGUIR (ve a Mara)
+[    3.7] objeto      Mara recoge: combustible
+[    3.7] radio       ¡Bien, combustible! Faltan: medicamentos, bateria.
+[    5.6] evaluacion  Z8 perdió el rastro en (7, 11): busca alrededor
+[    5.9] evaluacion  Z8 perdió el rastro en (6, 9): busca alrededor
+[    5.9] plan        Z8: PERSEGUIR → INVESTIGAR (oyó carrera en (9, 12))
+[    6.7] escena      Escena 2 · La farmacia
+[    6.8] plan        Z14: EXPLORAR → PERSEGUIR (ve a Mara)
+[    7.6] evaluacion  Z8 investigó (9, 12): no encontró nada
+[    7.6] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[    8.2] plan        Z8: EXPLORAR → INVESTIGAR (oyó carrera en (12, 15))
+[    8.9] plan        Z8: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   10.6] evaluacion  Z8 perdió el rastro en (6, 13): busca alrededor
+[   11.1] senuelo     Mara activa un señuelo sonoro (alarma) en (1, 6)
+[   11.2] evaluacion  Z8 perdió el rastro en (8, 15): busca alrededor
+[   11.2] plan        Z8: PERSEGUIR → INVESTIGAR (oyó carrera en (7, 10))
+[   11.6] plan        Z8: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   12.8] evaluacion  Z14 perdió el rastro en (6, 12): busca alrededor
+[   13.5] evaluacion  Z14 perdió el rastro en (7, 15): busca alrededor
+[   13.9] evaluacion  Z8 perdió el rastro en (11, 9): busca alrededor
+[   13.9] plan        Z8: PERSEGUIR → INVESTIGAR (oyó alarma en (1, 6))
+[   14.1] plan        Z9: EXPLORAR → PERSEGUIR (ve a Mara)
+[   14.5] evaluacion  Z14 perdió el rastro en (10, 15): busca alrededor
+[   15.1] objeto      Mara recoge: bateria
+[   15.1] radio       ¡Bien, bateria! Faltan: medicamentos.
+[   15.1] escena      Escena 3 · La horda
+[   15.1] escena      Una horda de 6 infectados ocupa el cruce (23, 15)
+[   15.4] evaluacion  Z9 perdió el rastro en (19, 8): busca alrededor
+[   15.4] plan        Z9: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   15.8] evaluacion  Z14 perdió el rastro en (14, 15): busca alrededor
+[   15.8] plan        Z14: PERSEGUIR → INVESTIGAR (oyó alarma en (1, 6))
+[   17.0] plan        Z19: EXPLORAR → PERSEGUIR (ve a Mara)
+[   17.3] plan        Z16: EXPLORAR → INVESTIGAR (oyó carrera en (19, 11))
+[   17.6] plan        Z5: EXPLORAR → PERSEGUIR (ve a Mara)
+[   17.9] plan        Z16: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   18.6] evaluacion  Z8 investigó (1, 6): no encontró nada
+[   18.9] evaluacion  Z16 perdió el rastro en (19, 11): busca alrededor
+[   18.9] plan        Z16: PERSEGUIR → INVESTIGAR (oyó carrera en (16, 11))
+[   19.0] evaluacion  Z19 perdió el rastro en (19, 11): busca alrededor
+[   19.0] plan        Z19: PERSEGUIR → INVESTIGAR (oyó carrera en (16, 11))
+[   19.6] plan        Z16: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   19.7] plan        Z19: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   19.7] senuelo     Mara activa un señuelo sonoro (alarma) en (5, 9)
+[   20.3] evaluacion  Z5 perdió el rastro en (19, 11): busca alrededor
+[   20.3] plan        Z5: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   20.6] evaluacion  Z8 investigó (5, 9): no encontró nada
+[   20.6] ataque      Z16 muerde a Mara (salud 92)
+[   20.6] ataque      Z19 muerde a Mara (salud 84)
+[   20.9] plan        Z5: EXPLORAR → INVESTIGAR (oyó carrera en (16, 10))
+[   21.2] evaluacion  Z8 investigó (5, 9): no encontró nada
+[   21.4] plan        Z9: EXPLORAR → PERSEGUIR (ve a Mara)
+[   21.6] evaluacion  Z5 investigó (17, 11): no encontró nada
+[   21.6] evaluacion  Z16 perdió el rastro en (17, 11): busca alrededor
+[   21.9] plan        Z5: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   22.2] evaluacion  Z8 investigó (5, 9): no encontró nada
+[   22.5] evaluacion  Z14 investigó (5, 9): no encontró nada
+[   23.2] evaluacion  Z14 investigó (5, 9): no encontró nada
+[   23.2] evaluacion  Z8 investigó (5, 9): no encontró nada
+[   23.3] evaluacion  Z16 perdió el rastro en (13, 13): busca alrededor
+[   23.6] evaluacion  Z5 perdió el rastro en (13, 13): busca alrededor
+[   23.6] plan        Z5: PERSEGUIR → INVESTIGAR (oyó carrera en (16, 13))
+[   23.7] ataque      Z19 muerde a Mara (salud 76)
+[   23.9] plan        Z5: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   24.0] ataque      Z9 muerde a Mara (salud 68)
+[   24.2] evaluacion  Z14 investigó (5, 9): no encontró nada
+[   24.2] evaluacion  Z8 investigó (5, 9): no encontró nada
+[   24.3] ataque      Z16 muerde a Mara (salud 60)
+[   24.7] evaluacion  Z19 perdió el rastro en (17, 12): busca alrededor
+[   25.1] evaluacion  Z9 perdió el rastro en (18, 11): busca alrededor
+[   25.2] evaluacion  Z14 investigó (5, 9): no encontró nada
+[   25.2] evaluacion  Z8 investigó (5, 9): no encontró nada
+[   25.2] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   25.3] evaluacion  Z19 perdió el rastro en (14, 13): busca alrededor
+[   25.7] plan        Z18: EXPLORAR → INVESTIGAR (oyó carrera en (20, 8))
+[   25.8] evaluacion  Z9 perdió el rastro en (16, 13): busca alrededor
+[   25.8] plan        Z9: PERSEGUIR → INVESTIGAR (oyó carrera en (20, 10))
+[   26.0] plan        Z18: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   26.0] evaluacion  Z19 perdió el rastro en (15, 10): busca alrededor
+[   26.0] plan        Z19: PERSEGUIR → INVESTIGAR (oyó carrera en (19, 10))
+[   26.5] plan        Z14: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   26.9] evaluacion  Z5 perdió el rastro en (20, 8): busca alrededor
+[   26.9] evaluacion  Z16 perdió el rastro en (20, 8): busca alrededor
+[   27.6] evaluacion  Z5 perdió el rastro en (19, 11): busca alrededor
+[   27.6] evaluacion  Z16 perdió el rastro en (19, 11): busca alrededor
+[   27.7] evaluacion  Z19 investigó (19, 10): no encontró nada
+[   27.8] evaluacion  Z9 investigó (20, 10): no encontró nada
+[   28.3] evaluacion  Z18 perdió el rastro en (18, 7): busca alrededor
+[   28.3] plan        Z18: PERSEGUIR → INVESTIGAR (oyó carrera en (20, 8))
+[   28.5] plan        Z14: EXPLORAR → PERSEGUIR (ve a Mara)
+[   28.7] senuelo     Mara activa un señuelo sonoro (alarma) en (3, 9)
+[   28.7] evaluacion  Z18 investigó (20, 8): no encontró nada
+[   28.7] plan        Z18: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   28.9] plan        Z4: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   28.9] plan        Z8: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   28.9] evaluacion  Z5 perdió el rastro en (17, 13): busca alrededor
+[   28.9] plan        Z5: PERSEGUIR → INVESTIGAR (oyó carrera en (18, 7))
+[   28.9] evaluacion  Z16 perdió el rastro en (17, 13): busca alrededor
+[   28.9] plan        Z16: PERSEGUIR → INVESTIGAR (oyó carrera en (18, 7))
+[   29.6] evaluacion  Z8 investigó (3, 9): no encontró nada
+[   29.6] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   29.9] plan        Z8: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   30.0] evaluacion  Z19 investigó (16, 7): no encontró nada
+[   30.0] plan        Z19: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   30.2] evaluacion  Z8 investigó (3, 9): no encontró nada
+[   30.2] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   30.8] plan        Z11: EXPLORAR → PERSEGUIR (ve a Mara)
+[   30.9] plan        Z8: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   31.1] evaluacion  Z9 investigó (13, 13): no encontró nada
+[   31.1] plan        Z9: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   31.2] evaluacion  Z14 perdió el rastro en (11, 12): busca alrededor
+[   31.2] evaluacion  Z8 investigó (3, 9): no encontró nada
+[   31.2] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   31.5] ataque      Z11 muerde a Mara (salud 52)
+[   31.7] plan        Z2: EXPLORAR → INVESTIGAR (oyó carrera en (18, 16))
+[   31.8] evaluacion  Z14 perdió el rastro en (11, 9): busca alrededor
+[   31.8] plan        Z14: PERSEGUIR → INVESTIGAR (oyó alarma en (3, 9))
+[   31.9] plan        Z8: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   31.9] evaluacion  Z5 investigó (18, 7): no encontró nada
+[   31.9] plan        Z5: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   31.9] evaluacion  Z16 investigó (18, 7): no encontró nada
+[   31.9] plan        Z16: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   32.0] plan        Z2: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   32.2] evaluacion  Z8 investigó (3, 9): no encontró nada
+[   32.2] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   32.7] plan        Z19: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   32.8] evaluacion  Z11 perdió el rastro en (19, 15): busca alrededor
+[   32.8] ruido       La puerta metálica chirría en (23, 14) (radio 10)
+[   32.9] plan        Z8: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   33.2] evaluacion  Z8 investigó (3, 9): no encontró nada
+[   33.2] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   33.3] objeto      Mara recoge: medicamentos
+[   33.3] radio       ¡Bien, medicamentos! Tienes todo: vuelve al refugio e instala la batería.
+[   33.3] escena      Escena 4 · El refugio
+[   33.5] evaluacion  Z4 investigó (3, 9): no encontró nada
+[   33.5] plan        Z4: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   33.8] evaluacion  Z11 perdió el rastro en (16, 15): busca alrededor
+[   33.8] plan        Z11: PERSEGUIR → INVESTIGAR (oyó carrera en (22, 15))
+[   33.9] plan        Z4: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   33.9] plan        Z8: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   33.9] plan        Z10: EXPLORAR → INVESTIGAR (oyó alarma en (3, 9))
+[   34.2] evaluacion  Z4 investigó (3, 9): no encontró nada
+[   34.2] plan        Z4: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   34.2] evaluacion  Z8 investigó (3, 9): no encontró nada
+[   34.2] plan        Z8: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   34.5] plan        Z11: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   35.0] plan        Z18: EXPLORAR → PERSEGUIR (ve a Mara)
+[   35.0] entorno     Llega un infectado (explorador) desde las afueras: Z22
+[   35.5] plan        Z7: EXPLORAR → INVESTIGAR (oyó carrera en (28, 14))
+[   35.5] evaluacion  Z14 investigó (3, 9): no encontró nada
+[   35.5] plan        Z14: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   36.7] evaluacion  Z18 perdió el rastro en (28, 14): busca alrededor
+[   36.7] plan        Z18: PERSEGUIR → ASEDIAR (oyó carrera en (31, 12))
+[   36.8] evaluacion  Z11 perdió el rastro en (24, 15): busca alrededor
+[   36.8] plan        Z11: PERSEGUIR → INVESTIGAR (oyó vidrios rotos en (29, 15))
+[   36.8] plan        Superviviente: VIGILAR → ASISTIR (ayuda a instalar la batería)
+[   37.3] evaluacion  Z19 investigó (3, 9): no encontró nada
+[   37.3] plan        Z19: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   37.4] senuelo     Superviviente activa un señuelo sonoro (alarma de auto) en (46, 30)
+[   37.4] radio       Activé la alarma de un auto en (46, 30) para alejarlos. Me quedan 2.
+[   37.4] plan        Superviviente: ASISTIR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   37.5] plan        Z22: EXPLORAR → INVESTIGAR (oyó alarma de auto en (46, 30))
+[   38.0] evaluacion  Z2 perdió el rastro en (31, 15): busca alrededor
+[   38.1] plan        Z7: INVESTIGAR → ASEDIAR (oyó golpes metálicos en (31, 11))
+[   39.0] plan        Superviviente: DEFENDER → ASISTIR (ayuda a instalar la batería)
+[   39.1] evaluacion  Z11 investigó (29, 15): no encontró nada
+[   39.1] plan        Z11: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   39.5] plan        Superviviente: ASISTIR → DEFENDER (oye golpes de 3 infectados en la puerta)
+[   39.6] plan        Z1: EXPLORAR → INVESTIGAR (oyó alarma de auto en (46, 30))
+[   39.7] evaluacion  Z2 perdió el rastro en (27, 14): busca alrededor
+[   40.2] evaluacion  Z10 investigó (3, 9): no encontró nada
+[   40.2] plan        Z10: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   41.0] evaluacion  Z2 perdió el rastro en (24, 15): busca alrededor
+[   41.2] escena      ¡Radio activada! La señal abre la ruta de escape.
+[   41.2] radio       ¡Señal enviada! El portón de extracción se abre por 90 s. ¡Corre!
+[   41.2] senuelo     Portón activa un señuelo sonoro (sirena del portón) en (38, 11)
+[   41.2] escena      Escena 5 · Extracción
+[   41.3] plan        Z21: EXPLORAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.3] plan        Z17: EXPLORAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.3] plan        Z18: ASEDIAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.4] plan        Z3: EXPLORAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.4] plan        Z6: EXPLORAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.5] plan        Z7: ASEDIAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.5] evaluacion  Z22 investigó (46, 30): no encontró nada
+[   41.5] plan        Z22: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   41.5] plan        Z15: EXPLORAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   41.5] plan        Z20: EXPLORAR → INVESTIGAR (oyó sirena del portón en (38, 11))
+[   42.0] evaluacion  Z2 perdió el rastro en (21, 15): busca alrededor
+[   42.0] plan        Z2: PERSEGUIR → INVESTIGAR (oyó carrera en (23, 13))
+[   42.5] plan        Z22: EXPLORAR → INVESTIGAR (oyó alarma de auto en (46, 30))
+[   42.5] plan        Z12: EXPLORAR → INVESTIGAR (oyó alarma de auto en (46, 30))
+[   42.7] evaluacion  Z2 investigó (23, 13): no encontró nada
+[   42.8] evaluacion  Z22 investigó (46, 30): no encontró nada
+[   42.8] plan        Z22: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   43.2] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   43.6] evaluacion  Z1 investigó (46, 30): no encontró nada
+[   43.6] plan        Z1: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   43.7] plan        Z2: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   43.9] evaluacion  Z20 investigó (38, 11): no encontró nada
+[   43.9] plan        Z20: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   44.8] evaluacion  Z6 investigó (38, 11): no encontró nada
+[   44.8] plan        Z6: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   44.8] evaluacion  Z15 investigó (38, 11): no encontró nada
+[   44.8] plan        Z15: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   45.7] evaluacion  Z18 investigó (38, 11): no encontró nada
+[   45.7] plan        Z18: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   45.8] evaluacion  Z7 investigó (38, 11): no encontró nada
+[   45.8] plan        Z7: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   45.9] evaluacion  Z12 investigó (46, 30): no encontró nada
+[   45.9] plan        Z12: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   47.0] evaluacion  Z17 investigó (38, 11): no encontró nada
+[   47.0] plan        Z17: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   48.3] evaluacion  Z21 investigó (38, 11): no encontró nada
+[   48.3] plan        Z21: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   48.4] evaluacion  Z3 investigó (38, 11): no encontró nada
+[   48.4] plan        Z3: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   51.7] plan        Z17: EXPLORAR → PERSEGUIR (ve a Mara)
+[   52.1] plan        Z6: EXPLORAR → PERSEGUIR (ve a Mara)
+[   52.5] plan        Z11: EXPLORAR → PERSEGUIR (ve a Mara)
+[   52.7] evaluacion  Z17 perdió el rastro en (35, 19): busca alrededor
+[   52.7] plan        Z17: PERSEGUIR → INVESTIGAR (oyó carrera en (33, 18))
+[   52.8] plan        Z15: EXPLORAR → PERSEGUIR (ve a Mara)
+[   53.2] ataque      Z6 muerde a Mara (salud 44)
+[   53.2] plan        Z20: EXPLORAR → PERSEGUIR (ve a Mara)
+[   53.3] plan        Z21: EXPLORAR → PERSEGUIR (ve a Mara)
+[   54.0] plan        Z17: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   54.9] evaluacion  Z20 perdió el rastro en (37, 16): busca alrededor
+[   54.9] plan        Z20: PERSEGUIR → INVESTIGAR (oyó carrera en (41, 15))
+[   55.9] plan        Z20: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   56.8] evaluacion  Z6 perdió el rastro en (44, 17): busca alrededor
+[   57.4] evaluacion  Z6 perdió el rastro en (42, 15): busca alrededor
+[   58.3] evaluacion  Z21 perdió el rastro en (44, 19): busca alrededor
+[   58.6] evaluacion  Z21 perdió el rastro en (44, 16): busca alrededor
+[   58.8] plan        Z7: EXPLORAR → INVESTIGAR (oyó vidrios rotos en (37, 18))
+[   59.1] plan        Z7: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   59.7] plan        Z18: EXPLORAR → PERSEGUIR (ve a Mara)
+[   59.7] ataque      Z7 muerde a Mara (salud 36)
+[   60.7] plan        Z3: EXPLORAR → INVESTIGAR (oyó carrera en (39, 12))
+[   60.8] evaluacion  Z7 perdió el rastro en (38, 12): busca alrededor
+[   60.8] evaluacion  Z11 perdió el rastro en (36, 14): busca alrededor
+[   60.8] evaluacion  Z15 perdió el rastro en (36, 14): busca alrededor
+[   60.9] fin         Mara llegó al punto de extracción. ¡Sobrevivió!

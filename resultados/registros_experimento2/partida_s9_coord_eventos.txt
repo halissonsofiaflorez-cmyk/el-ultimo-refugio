@@ -1,0 +1,502 @@
+[    0.0] escena      Escena 1 · Ciudad silenciosa
+[    0.0] radio       Mara, aquí el refugio. Necesito medicamentos, combustible y la batería del taller.
+[    8.0] objeto      Mara recoge: combustible
+[    8.0] radio       ¡Bien, combustible! Faltan: medicamentos, bateria.
+[    8.0] plan        Z12: EXPLORAR → PERSEGUIR (ve a Mara)
+[   11.0] evaluacion  Z12 perdió el rastro en (1, 30): busca alrededor
+[   12.0] evaluacion  Z12 perdió el rastro en (4, 30): busca alrededor
+[   12.0] plan        Z12: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   13.2] mensaje     Z2 difunde 'mara' (16, 27): 1 receptores (prof. ≤ 3)
+[   13.2] plan        Z2: EXPLORAR → PERSEGUIR (ve a Mara)
+[   13.2] plan        Z14: EXPLORAR → INTERCEPTAR (alerta de Z2: Mara en (16, 27) (hace 0.0s) · coordina flanco 1/1)
+[   15.4] plan        Z13: EXPLORAR → PERSEGUIR (ve a Mara)
+[   15.4] senuelo     Mara activa un señuelo sonoro (alarma) en (9, 11)
+[   15.5] plan        Z3: EXPLORAR → INVESTIGAR (oyó alarma en (9, 11))
+[   15.6] evaluacion  Z2 perdió el rastro en (15, 23): busca alrededor
+[   16.2] evaluacion  Z2 perdió el rastro en (15, 27): busca alrededor
+[   16.2] plan        Z2: PERSEGUIR → INVESTIGAR (oyó carrera en (15, 20))
+[   16.2] plan        Z14: INTERCEPTAR → PERSEGUIR (alerta de Z2: Mara en (16, 27) (hace 3.0s))
+[   17.2] evaluacion  Z14 perdió el rastro en (16, 27): busca alrededor
+[   17.2] plan        Z14: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   17.3] plan        Z9: EXPLORAR → INVESTIGAR (oyó carrera en (18, 11))
+[   17.6] mensaje     Z9 difunde 'mara' (18, 10): 2 receptores (prof. ≤ 3)
+[   17.6] plan        Z9: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   17.6] plan        Z6: EXPLORAR → INTERCEPTAR (alerta de Z9: Mara en (18, 10) (hace 0.0s) · coordina flanco 1/1)
+[   17.7] evaluacion  Z13 perdió el rastro en (15, 15): busca alrededor
+[   17.7] plan        Z13: PERSEGUIR → INVESTIGAR (oyó carrera en (16, 13))
+[   17.8] plan        Z11: EXPLORAR → INTERCEPTAR (alerta de Z9: Mara en (18, 10) (hace 0.2s) · coordina flanco 2/2)
+[   17.9] plan        Z9: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 2/2)
+[   18.0] mensaje     Z6 difunde 'mara' (18, 8): 2 receptores (prof. ≤ 3)
+[   18.2] mensaje     Z11 difunde 'mara' (18, 7): 2 receptores (prof. ≤ 3)
+[   18.2] evaluacion  Z2 investigó (15, 20): no encontró nada
+[   18.2] plan        Z2: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   18.8] evaluacion  Z3 investigó (9, 11): no encontró nada
+[   18.8] plan        Z3: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   19.1] evaluacion  Z13 investigó (16, 13): no encontró nada
+[   19.1] plan        Z13: INVESTIGAR → INTERCEPTAR (ve a Mara · coordina flanco 1/3)
+[   19.3] plan        Z9: INTERCEPTAR → PERSEGUIR (último avistamiento en (18, 7) (hace 1.0s))
+[   19.4] plan        Z13: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   19.5] plan        Z3: EXPLORAR → INVESTIGAR (oyó alarma en (9, 11))
+[   19.6] mensaje     Z9 difunde 'mara' (15, 8): 3 receptores (prof. ≤ 3)
+[   19.7] plan        Z13: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 2/3)
+[   19.8] evaluacion  Z3 investigó (9, 11): no encontró nada
+[   19.8] mensaje     Z11 difunde 'mara' (15, 6): 3 receptores (prof. ≤ 3)
+[   19.9] plan        Z9: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/3)
+[   20.0] mensaje     Z6 difunde 'mara' (15, 5): 3 receptores (prof. ≤ 3)
+[   20.0] plan        Z6: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   20.7] mensaje     Z13 difunde 'sonido' (9, 11): 3 receptores (prof. ≤ 3)
+[   20.8] evaluacion  Z3 investigó (9, 11): no encontró nada
+[   20.9] plan        Z9: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   21.3] mensaje     Z9 difunde 'mara' (19, 2): 3 receptores (prof. ≤ 3)
+[   21.3] plan        Z6: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/3)
+[   21.5] mensaje     Z11 difunde 'mara' (20, 1): 3 receptores (prof. ≤ 3)
+[   21.6] mensaje     Z6 difunde 'mara' (21, 1): 3 receptores (prof. ≤ 3)
+[   21.9] evaluacion  Z9 perdió el rastro en (19, 2): busca alrededor
+[   21.9] plan        Z9: PERSEGUIR → INTERCEPTAR (último avistamiento en (16, 3) (hace 1.3s) · coordina flanco 1/3)
+[   22.3] plan        Z9: INTERCEPTAR → PERSEGUIR (último avistamiento en (16, 3) (hace 1.7s))
+[   22.5] plan        Z11: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   22.9] evaluacion  Z9 perdió el rastro en (16, 3): busca alrededor
+[   22.9] plan        Z9: PERSEGUIR → INTERCEPTAR (último avistamiento en (15, 6) (hace 3.0s) · coordina flanco 1/3)
+[   23.3] mensaje     Z6 difunde 'mara' (25, 7): 3 receptores (prof. ≤ 3)
+[   23.4] mensaje     Z13 difunde 'mara' (25, 7): 3 receptores (prof. ≤ 3)
+[   23.4] senuelo     Mara activa un señuelo sonoro (alarma) en (17, 8)
+[   23.5] mensaje     Z11 difunde 'mara' (25, 8): 2 receptores (prof. ≤ 3)
+[   23.7] plan        Z13: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   24.7] evaluacion  Z13 perdió el rastro en (24, 10): busca alrededor
+[   24.8] evaluacion  Z3 investigó (17, 8): no encontró nada
+[   25.2] evaluacion  Z11 perdió el rastro en (25, 8): busca alrededor
+[   25.3] plan        Z6: INTERCEPTAR → PERSEGUIR (último avistamiento en (23, 13) (hace 0.7s))
+[   25.4] evaluacion  Z13 perdió el rastro en (25, 7): busca alrededor
+[   25.4] plan        Z13: PERSEGUIR → INTERCEPTAR (último avistamiento en (23, 3) (hace 3.0s) · coordina flanco 2/3)
+[   25.5] evaluacion  Z3 investigó (15, 9): no encontró nada
+[   25.5] mensaje     Z11 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   25.6] mensaje     Z9 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   25.6] mensaje     Z6 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   25.7] mensaje     Z13 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   25.8] evaluacion  Z3 investigó (17, 8): no encontró nada
+[   25.8] plan        Z3: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   25.8] evaluacion  Z11 perdió el rastro en (25, 4): busca alrededor
+[   25.8] plan        Z11: PERSEGUIR → INTERCEPTAR (último avistamiento en (22, 3) (hace 3.7s) · coordina flanco 1/3)
+[   26.3] evaluacion  Z6 perdió el rastro en (23, 13): busca alrededor
+[   26.5] plan        Z3: EXPLORAR → INVESTIGAR (oyó alarma en (17, 8))
+[   26.8] evaluacion  Z3 investigó (17, 8): no encontró nada
+[   26.8] plan        Z3: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   27.0] evaluacion  Z6 perdió el rastro en (24, 10): busca alrededor
+[   27.0] plan        Z6: PERSEGUIR → INTERCEPTAR (último avistamiento en (25, 7) (hace 3.7s) · coordina flanco 2/3)
+[   27.4] objeto      Mara recoge: bateria
+[   27.4] radio       ¡Bien, bateria! Faltan: medicamentos.
+[   27.4] escena      Escena 2 · La farmacia
+[   27.4] escena      Escena 3 · La horda
+[   27.4] escena      Una horda de 6 infectados ocupa el cruce (27, 19)
+[   27.5] plan        Z3: EXPLORAR → INVESTIGAR (oyó alarma en (17, 8))
+[   27.5] mensaje     Z11 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   27.6] mensaje     Z9 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   27.6] mensaje     Z6 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   27.7] mensaje     Z13 difunde 'sonido' (17, 8): 3 receptores (prof. ≤ 3)
+[   27.8] evaluacion  Z3 investigó (17, 8): no encontró nada
+[   27.8] plan        Z3: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   28.3] mensaje     Z21 difunde 'mara' (22, 21): 5 receptores (prof. ≤ 3)
+[   28.3] plan        Z21: EXPLORAR → PERSEGUIR (ve a Mara)
+[   28.3] mensaje     Z18 difunde 'mara' (22, 21): 5 receptores (prof. ≤ 3)
+[   28.3] plan        Z18: EXPLORAR → PERSEGUIR (ve a Mara)
+[   28.4] plan        Z16: EXPLORAR → PERSEGUIR (alerta de Z18: Mara en (22, 21) (hace 0.1s))
+[   28.4] plan        Z17: EXPLORAR → INTERCEPTAR (alerta de Z18: Mara en (22, 21) (hace 0.1s) · coordina flanco 2/4)
+[   28.5] plan        Z3: EXPLORAR → INVESTIGAR (oyó alarma en (17, 8))
+[   28.5] plan        Z19: EXPLORAR → INTERCEPTAR (alerta de Z18: Mara en (22, 21) (hace 0.2s) · coordina flanco 4/6)
+[   28.6] plan        Z20: EXPLORAR → INTERCEPTAR (alerta de Z18: Mara en (22, 21) (hace 0.3s) · coordina flanco 2/7)
+[   28.6] plan        Z21: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 3/7)
+[   28.7] plan        Z16: PERSEGUIR → INTERCEPTAR (alerta de Z18: Mara en (22, 21) (hace 0.4s) · coordina flanco 2/6)
+[   28.8] evaluacion  Z3 investigó (17, 8): no encontró nada
+[   28.8] plan        Z3: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   28.8] evaluacion  Z11: emboscada en (25, 3) sin éxito
+[   29.1] evaluacion  Z13: emboscada en (25, 6) sin éxito
+[   29.1] plan        Z13: INTERCEPTAR → INVESTIGAR (oyó alarma en (17, 8))
+[   29.3] plan        Z6: INTERCEPTAR → PERSEGUIR (último avistamiento en (25, 7) (hace 6.0s))
+[   29.5] plan        Z11: INTERCEPTAR → PERSEGUIR (último avistamiento en (20, 1) (hace 8.0s))
+[   29.6] plan        Z14: EXPLORAR → INTERCEPTAR (ve a Mara · coordina flanco 2/5)
+[   29.6] plan        Z9: INTERCEPTAR → PERSEGUIR (alerta de Z6: Mara en (25, 7) (hace 6.3s))
+[   29.9] plan        Z20: INTERCEPTAR → INVESTIGAR (oyó carrera en (24, 21))
+[   30.3] evaluacion  Z9 perdió el rastro en (25, 7): busca alrededor
+[   30.3] evaluacion  Z6 perdió el rastro en (25, 7): busca alrededor
+[   30.3] plan        Z6: PERSEGUIR → INTERCEPTAR (último avistamiento en (21, 3) (hace 8.3s) · coordina flanco 2/5)
+[   30.3] plan        Z10: EXPLORAR → PERSEGUIR (ve a Mara)
+[   30.5] plan        Z19: INTERCEPTAR → PERSEGUIR (alerta de Z18: Mara en (22, 21) (hace 2.2s))
+[   30.6] evaluacion  Z20 investigó (24, 21): no encontró nada
+[   30.6] plan        Z9: PERSEGUIR → INVESTIGAR (oyó alarma en (17, 8))
+[   30.9] plan        Z14: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   31.0] plan        Z10: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 2/6)
+[   31.3] evaluacion  Z18 perdió el rastro en (25, 25): busca alrededor
+[   31.4] senuelo     Mara activa un señuelo sonoro (alarma) en (25, 33)
+[   31.5] evaluacion  Z11 perdió el rastro en (20, 1): busca alrededor
+[   31.5] plan        Z11: PERSEGUIR → INVESTIGAR (oyó alarma en (17, 8))
+[   31.6] mensaje     Z14 difunde 'mara' (29, 26): 6 receptores (prof. ≤ 3)
+[   31.6] plan        Z14: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/6)
+[   31.6] mensaje     Z20 difunde 'mara' (29, 26): 5 receptores (prof. ≤ 3)
+[   31.6] plan        Z20: INVESTIGAR → INTERCEPTAR (ve a Mara · coordina flanco 3/7)
+[   31.6] mensaje     Z21 difunde 'sonido' (25, 33): 6 receptores (prof. ≤ 3)
+[   31.6] plan        Z6: INTERCEPTAR → PERSEGUIR (último avistamiento en (21, 3) (hace 9.7s))
+[   31.6] plan        Z10: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   31.6] mensaje     Z18 difunde 'sonido' (25, 33): 6 receptores (prof. ≤ 3)
+[   31.9] evaluacion  Z19 perdió el rastro en (22, 21): busca alrededor
+[   31.9] plan        Z19: PERSEGUIR → INTERCEPTAR (alerta de Z14: Mara en (29, 26) (hace 0.3s) · coordina flanco 6/8)
+[   32.0] evaluacion  Z18 perdió el rastro en (24, 22): busca alrededor
+[   32.0] plan        Z18: PERSEGUIR → INTERCEPTAR (último avistamiento en (22, 21) (hace 3.7s) · coordina flanco 3/7)
+[   32.3] evaluacion  Z10 perdió el rastro en (30, 26): busca alrededor
+[   32.3] plan        Z10: PERSEGUIR → INVESTIGAR (oyó carrera en (32, 27))
+[   32.3] plan        Z18: INTERCEPTAR → PERSEGUIR (último avistamiento en (22, 21) (hace 4.0s))
+[   32.5] mensaje     Z19 difunde 'sonido' (25, 33): 7 receptores (prof. ≤ 3)
+[   32.6] plan        Z14: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   32.6] plan        Z21: INTERCEPTAR → PERSEGUIR (último avistamiento en (25, 25) (hace 3.0s))
+[   32.6] mensaje     Z10 difunde 'mara' (33, 25): 7 receptores (prof. ≤ 3)
+[   32.6] plan        Z10: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   32.7] ataque      Z10 muerde a Mara (salud 92)
+[   32.9] plan        Z14: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/7)
+[   32.9] evaluacion  Z21 perdió el rastro en (25, 25): busca alrededor
+[   32.9] plan        Z21: PERSEGUIR → INTERCEPTAR (último avistamiento en (23, 21) (hace 4.3s) · coordina flanco 4/7)
+[   33.0] evaluacion  Z18 perdió el rastro en (22, 21): busca alrededor
+[   33.0] plan        Z18: PERSEGUIR → INTERCEPTAR (alerta de Z14: Mara en (29, 26) (hace 1.4s) · coordina flanco 6/7)
+[   33.2] mensaje     Z14 difunde 'sonido' (33, 23): 7 receptores (prof. ≤ 3)
+[   33.2] mensaje     Z20 difunde 'sonido' (33, 23): 6 receptores (prof. ≤ 3)
+[   33.4] plan        Z16: INTERCEPTAR → PERSEGUIR (alerta de Z18: Mara en (22, 21) (hace 5.1s))
+[   33.6] mensaje     Z21 difunde 'sonido' (25, 33): 7 receptores (prof. ≤ 3)
+[   33.6] mensaje     Z18 difunde 'sonido' (25, 33): 5 receptores (prof. ≤ 3)
+[   33.9] plan        Z20: INTERCEPTAR → PERSEGUIR (último avistamiento en (29, 26) (hace 2.3s))
+[   33.9] evaluacion  Z9 investigó (17, 8): no encontró nada
+[   33.9] plan        Z9: INVESTIGAR → PERSEGUIR (último avistamiento en (15, 6) (hace 14.0s))
+[   34.0] evaluacion  Z6 perdió el rastro en (21, 3): busca alrededor
+[   34.0] evaluacion  Z16 perdió el rastro en (22, 21): busca alrededor
+[   34.0] plan        Z16: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 25) (hace 1.4s) · coordina flanco 6/7)
+[   34.1] mensaje     Z17 difunde 'mara' (33, 17): 5 receptores (prof. ≤ 3)
+[   34.2] plan        Z14: INTERCEPTAR → PERSEGUIR (último avistamiento en (33, 24) (hace 1.3s))
+[   34.2] evaluacion  Z20 perdió el rastro en (29, 26): busca alrededor
+[   34.2] plan        Z20: PERSEGUIR → INTERCEPTAR (alerta de Z17: Mara en (33, 17) (hace 0.1s) · coordina flanco 5/7)
+[   34.3] plan        Z21: INTERCEPTAR → PERSEGUIR (último avistamiento en (23, 21) (hace 5.7s))
+[   34.3] mensaje     Z10 difunde 'mara' (33, 16): 5 receptores (prof. ≤ 3)
+[   34.4] evaluacion  Z13 investigó (17, 8): no encontró nada
+[   34.5] mensaje     Z19 difunde 'sonido' (25, 33): 5 receptores (prof. ≤ 3)
+[   34.9] evaluacion  Z14 perdió el rastro en (33, 24): busca alrededor
+[   34.9] evaluacion  Z9 perdió el rastro en (15, 6): busca alrededor
+[   34.9] plan        Z9: PERSEGUIR → INTERCEPTAR (alerta de Z6: Mara en (21, 1) (hace 13.3s) · coordina flanco 1/1)
+[   34.9] evaluacion  Z21 perdió el rastro en (23, 21): busca alrededor
+[   34.9] plan        Z21: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 16) (hace 0.6s) · coordina flanco 7/7)
+[   35.0] evaluacion  Z6 perdió el rastro en (20, 1): busca alrededor
+[   35.0] plan        Z6: PERSEGUIR → INVESTIGAR (oyó alarma en (17, 8))
+[   35.0] entorno     Llega un infectado (explorador) desde las afueras: Z22
+[   35.2] evaluacion  Z11 investigó (17, 8): no encontró nada
+[   35.3] plan        Z9: INTERCEPTAR → PERSEGUIR (alerta de Z6: Mara en (21, 1) (hace 13.6s))
+[   35.6] evaluacion  Z14 perdió el rastro en (32, 27): busca alrededor
+[   35.6] plan        Z14: PERSEGUIR → INTERCEPTAR (último avistamiento en (29, 26) (hace 4.0s) · coordina flanco 1/7)
+[   36.1] plan        Z17: INTERCEPTAR → PERSEGUIR (último avistamiento en (33, 15) (hace 1.7s))
+[   36.6] evaluacion  Z10 perdió el rastro en (33, 14): busca alrededor
+[   36.8] evaluacion  Z17 perdió el rastro en (33, 15): busca alrededor
+[   36.8] plan        Z17: PERSEGUIR → INTERCEPTAR (alerta de Z14: Mara en (29, 26) (hace 5.2s) · coordina flanco 4/6)
+[   36.9] plan        Z19: INTERCEPTAR → PERSEGUIR (alerta de Z10: Mara en (33, 25) (hace 4.2s))
+[   37.0] ruido       La puerta metálica chirría en (37, 8) (radio 10)
+[   37.3] evaluacion  Z10 perdió el rastro en (33, 18): busca alrededor
+[   37.3] plan        Z10: PERSEGUIR → INTERCEPTAR (último avistamiento en (33, 23) (hace 4.3s) · coordina flanco 2/7)
+[   37.5] plan        Z11: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   37.5] evaluacion  Z19 perdió el rastro en (33, 25): busca alrededor
+[   37.5] plan        Z19: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 16) (hace 3.2s) · coordina flanco 6/7)
+[   37.8] objeto      Mara recoge: medicamentos
+[   37.8] radio       ¡Bien, medicamentos! Tienes todo: vuelve al refugio e instala la batería.
+[   37.8] escena      Escena 4 · El refugio
+[   37.9] senuelo     Superviviente activa un señuelo sonoro (alarma de auto) en (19, 36)
+[   37.9] radio       Activé la alarma de un auto en (19, 36) para alejarlos. Me quedan 2.
+[   37.9] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 3 infectados en la puerta)
+[   38.0] plan        Z14: INTERCEPTAR → PERSEGUIR (último avistamiento en (29, 26) (hace 6.5s))
+[   38.0] plan        Z16: INTERCEPTAR → PERSEGUIR (alerta de Z17: Mara en (33, 17) (hace 3.9s))
+[   38.4] evaluacion  Z16 perdió el rastro en (33, 17): busca alrededor
+[   38.4] plan        Z16: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 25) (hace 5.7s) · coordina flanco 4/7)
+[   38.6] plan        Z20: INTERCEPTAR → PERSEGUIR (alerta de Z10: Mara en (33, 16) (hace 4.3s))
+[   38.7] evaluacion  Z13 investigó (23, 12): no encontró nada
+[   38.7] plan        Z13: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   39.1] evaluacion  Z6 investigó (17, 8): no encontró nada
+[   39.1] plan        Z6: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   39.3] plan        Z21: INTERCEPTAR → PERSEGUIR (alerta de Z10: Mara en (33, 16) (hace 5.0s))
+[   39.4] evaluacion  Z14 perdió el rastro en (29, 26): busca alrededor
+[   39.4] plan        Z14: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 16) (hace 5.1s) · coordina flanco 7/7)
+[   39.6] evaluacion  Z21 perdió el rastro en (33, 16): busca alrededor
+[   39.6] plan        Z21: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 25) (hace 7.0s) · coordina flanco 5/7)
+[   39.7] plan        Z9: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   39.9] evaluacion  Z20 perdió el rastro en (33, 16): busca alrededor
+[   39.9] plan        Z20: PERSEGUIR → INTERCEPTAR (alerta de Z10: Mara en (33, 25) (hace 7.3s) · coordina flanco 6/7)
+[   41.0] evaluacion  Z10: emboscada en (33, 19) sin éxito
+[   41.0] plan        Z10: INTERCEPTAR → INVESTIGAR (oyó carrera en (33, 26))
+[   41.0] plan        Z18: INTERCEPTAR → PERSEGUIR (alerta de Z17: Mara en (33, 17) (hace 6.9s))
+[   41.3] evaluacion  Z18 perdió el rastro en (33, 17): busca alrededor
+[   41.3] plan        Z18: PERSEGUIR → INTERCEPTAR (alerta de Z14: Mara en (29, 26) (hace 9.7s) · coordina flanco 5/6)
+[   41.3] plan        Z16: INTERCEPTAR → PERSEGUIR (alerta de Z10: Mara en (33, 25) (hace 8.7s))
+[   42.7] evaluacion  Z16 perdió el rastro en (33, 25): busca alrededor
+[   42.7] plan        Z16: PERSEGUIR → INTERCEPTAR (alerta de Z14: Mara en (29, 26) (hace 11.1s) · coordina flanco 1/6)
+[   43.3] plan        Z16: INTERCEPTAR → PERSEGUIR (alerta de Z14: Mara en (29, 26) (hace 11.8s))
+[   44.3] evaluacion  Z10 investigó (33, 26): no encontró nada
+[   45.0] evaluacion  Z16 perdió el rastro en (29, 26): busca alrededor
+[   45.0] plan        Z16: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   45.3] plan        Z10: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   45.8] plan        Z19: INTERCEPTAR → PERSEGUIR (alerta de Z10: Mara en (33, 16) (hace 11.5s))
+[   46.1] plan        Z21: INTERCEPTAR → EXPLORAR (sin evidencias: explora su zona)
+[   46.3] plan        Z20: INTERCEPTAR → EXPLORAR (sin evidencias: explora su zona)
+[   46.5] evaluacion  Z19 perdió el rastro en (33, 16): busca alrededor
+[   46.5] plan        Z19: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   47.5] plan        Z17: INTERCEPTAR → EXPLORAR (sin evidencias: explora su zona)
+[   49.5] plan        Z18: INTERCEPTAR → EXPLORAR (sin evidencias: explora su zona)
+[   49.9] plan        Z14: INTERCEPTAR → PERSEGUIR (alerta de Z10: Mara en (33, 16) (hace 15.6s))
+[   50.2] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   51.8] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   52.3] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   52.5] plan        Z14: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   56.5] mensaje     Z19 difunde 'mara' (37, 11): 4 receptores (prof. ≤ 3)
+[   56.5] plan        Z19: EXPLORAR → PERSEGUIR (ve a Mara)
+[   56.5] plan        Z21: EXPLORAR → INTERCEPTAR (alerta de Z19: Mara en (37, 11) (hace 0.0s) · coordina flanco 1/1)
+[   56.5] plan        Z7: EXPLORAR → INTERCEPTAR (alerta de Z19: Mara en (37, 11) (hace 0.1s) · coordina flanco 2/2)
+[   56.5] plan        Z20: EXPLORAR → INTERCEPTAR (alerta de Z19: Mara en (37, 11) (hace 0.1s) · coordina flanco 3/3)
+[   56.7] plan        Z13: EXPLORAR → INTERCEPTAR (alerta de Z19: Mara en (37, 11) (hace 0.3s) · coordina flanco 4/4)
+[   56.9] ataque      Z19 muerde a Mara (salud 84)
+[   57.1] mensaje     Z21 difunde 'mara' (34, 10): 4 receptores (prof. ≤ 3)
+[   58.1] plan        Z18: EXPLORAR → INVESTIGAR (oyó carrera en (33, 13))
+[   58.1] mensaje     Z19 difunde 'mara' (33, 13): 3 receptores (prof. ≤ 3)
+[   58.4] mensaje     Z18 difunde 'mara' (33, 15): 5 receptores (prof. ≤ 3)
+[   58.4] plan        Z18: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   58.5] plan        Z19: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 2/5)
+[   58.5] mensaje     Z7 difunde 'mara' (33, 15): 5 receptores (prof. ≤ 3)
+[   58.5] plan        Z7: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   58.6] ataque      Z7 muerde a Mara (salud 76)
+[   58.6] ataque      Z18 muerde a Mara (salud 68)
+[   58.7] senuelo     Superviviente activa un señuelo sonoro (alarma de auto) en (19, 36)
+[   58.7] radio       Activé la alarma de un auto en (19, 36) para alejarlos. Me quedan 1.
+[   58.7] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   59.1] mensaje     Z13 difunde 'mara' (35, 16): 5 receptores (prof. ≤ 3)
+[   59.1] plan        Z19: INTERCEPTAR → PERSEGUIR (último avistamiento en (33, 15) (hace 0.7s))
+[   59.4] plan        Z18: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/5)
+[   59.8] evaluacion  Z19 perdió el rastro en (33, 15): busca alrededor
+[   59.8] plan        Z21: INTERCEPTAR → PERSEGUIR (último avistamiento en (32, 10) (hace 2.3s))
+[   60.4] plan        Z18: INTERCEPTAR → PERSEGUIR (último avistamiento en (40, 16) (hace 0.7s))
+[   60.5] evaluacion  Z19 perdió el rastro en (33, 11): busca alrededor
+[   60.5] plan        Z19: PERSEGUIR → INTERCEPTAR (último avistamiento en (37, 11) (hace 4.0s) · coordina flanco 1/5)
+[   60.7] plan        Z13: INTERCEPTAR → PERSEGUIR (último avistamiento en (35, 16) (hace 1.7s))
+[   60.8] mensaje     Z18 difunde 'mara' (42, 13): 4 receptores (prof. ≤ 3)
+[   60.8] plan        Z18: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/5)
+[   60.8] evaluacion  Z21 perdió el rastro en (32, 10): busca alrededor
+[   60.8] plan        Z21: PERSEGUIR → INTERCEPTAR (alerta de Z19: Mara en (33, 13) (hace 2.7s) · coordina flanco 3/5)
+[   60.8] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   61.1] plan        Z8: EXPLORAR → INTERCEPTAR (alerta de Z18: Mara en (42, 13) (hace 0.3s) · coordina flanco 6/6)
+[   61.1] evaluacion  Z13 perdió el rastro en (35, 16): busca alrededor
+[   61.1] plan        Z13: PERSEGUIR → INTERCEPTAR (alerta de Z18: Mara en (42, 13) (hace 0.3s) · coordina flanco 3/6)
+[   61.2] evaluacion  Z7 perdió el rastro en (40, 16): busca alrededor
+[   61.4] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   61.4] plan        Z18: INTERCEPTAR → PERSEGUIR (último avistamiento en (42, 13) (hace 0.7s))
+[   61.8] plan        Z21: INTERCEPTAR → PERSEGUIR (alerta de Z19: Mara en (33, 13) (hace 3.7s))
+[   61.9] evaluacion  Z7 perdió el rastro en (36, 16): busca alrededor
+[   61.9] plan        Z7: PERSEGUIR → INTERCEPTAR (último avistamiento en (33, 15) (hace 3.3s) · coordina flanco 4/6)
+[   61.9] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   62.5] evaluacion  Z21 perdió el rastro en (33, 13): busca alrededor
+[   62.5] plan        Z21: PERSEGUIR → INTERCEPTAR (alerta de Z13: Mara en (35, 16) (hace 3.4s) · coordina flanco 5/6)
+[   62.5] plan        Z7: INTERCEPTAR → PERSEGUIR (último avistamiento en (33, 15) (hace 4.0s))
+[   62.8] evaluacion  Z18 perdió el rastro en (42, 13): busca alrededor
+[   63.2] evaluacion  Z7 perdió el rastro en (33, 15): busca alrededor
+[   63.2] plan        Z7: PERSEGUIR → INTERCEPTAR (alerta de Z18: Mara en (42, 13) (hace 2.4s) · coordina flanco 5/6)
+[   63.8] evaluacion  Z18 perdió el rastro en (40, 16): busca alrededor
+[   63.8] plan        Z18: PERSEGUIR → INTERCEPTAR (último avistamiento en (36, 16) (hace 4.7s) · coordina flanco 3/6)
+[   63.8] plan        Z19: INTERCEPTAR → PERSEGUIR (último avistamiento en (37, 11) (hace 7.3s))
+[   65.5] evaluacion  Z19 perdió el rastro en (37, 11): busca alrededor
+[   65.5] plan        Z19: PERSEGUIR → INTERCEPTAR (alerta de Z18: Mara en (42, 13) (hace 4.7s) · coordina flanco 3/6)
+[   65.7] plan        Z8: INTERCEPTAR → PERSEGUIR (alerta de Z18: Mara en (42, 13) (hace 5.0s))
+[   66.1] evaluacion  Z8 perdió el rastro en (42, 13): busca alrededor
+[   66.1] plan        Z8: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   66.2] plan        Z7: INTERCEPTAR → PERSEGUIR (alerta de Z18: Mara en (42, 13) (hace 5.4s))
+[   66.5] plan        Z21: INTERCEPTAR → PERSEGUIR (alerta de Z13: Mara en (35, 16) (hace 7.4s))
+[   66.9] evaluacion  Z7 perdió el rastro en (42, 13): busca alrededor
+[   66.9] plan        Z7: PERSEGUIR → INTERCEPTAR (alerta de Z21: Mara en (34, 10) (hace 9.7s) · coordina flanco 3/5)
+[   67.5] evaluacion  Z21 perdió el rastro en (35, 16): busca alrededor
+[   67.5] plan        Z21: PERSEGUIR → INTERCEPTAR (alerta de Z19: Mara en (37, 11) (hace 11.0s) · coordina flanco 4/5)
+[   67.7] plan        Z22: EXPLORAR → PERSEGUIR (ve a Mara)
+[   69.3] evaluacion  Z22 perdió el rastro en (27, 2): busca alrededor
+[   69.3] plan        Z22: PERSEGUIR → INVESTIGAR (oyó carrera en (32, 2))
+[   69.8] mensaje     Z21 difunde 'mara' (32, 6): 4 receptores (prof. ≤ 3)
+[   69.8] plan        Z21: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   70.0] entorno     Llega un infectado (explorador) desde las afueras: Z23
+[   70.1] plan        Z8: EXPLORAR → INTERCEPTAR (alerta de Z21: Mara en (32, 6) (hace 0.3s) · coordina flanco 3/6)
+[   70.2] mensaje     Z20 difunde 'mara' (32, 9): 6 receptores (prof. ≤ 3)
+[   70.2] mensaje     Z7 difunde 'mara' (32, 9): 4 receptores (prof. ≤ 3)
+[   71.3] evaluacion  Z22 investigó (32, 2): no encontró nada
+[   71.3] plan        Z22: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   71.5] mensaje     Z21 difunde 'mara' (27, 11): 4 receptores (prof. ≤ 3)
+[   72.8] evaluacion  Z21 perdió el rastro en (25, 11): busca alrededor
+[   72.8] mensaje     Z18 difunde 'mara' (27, 16): 5 receptores (prof. ≤ 3)
+[   72.8] plan        Z20: INTERCEPTAR → PERSEGUIR (último avistamiento en (26, 11) (hace 1.3s))
+[   72.9] plan        Z13: INTERCEPTAR → PERSEGUIR (alerta de Z18: Mara en (27, 16) (hace 0.0s))
+[   73.2] evaluacion  Z20 perdió el rastro en (26, 11): busca alrededor
+[   73.5] evaluacion  Z21 perdió el rastro en (27, 9): busca alrededor
+[   73.5] plan        Z21: PERSEGUIR → INTERCEPTAR (último avistamiento en (31, 9) (hace 3.0s) · coordina flanco 2/6)
+[   73.5] mensaje     Z13 difunde 'mara' (26, 17): 6 receptores (prof. ≤ 3)
+[   73.8] evaluacion  Z20 perdió el rastro en (28, 9): busca alrededor
+[   73.8] plan        Z20: PERSEGUIR → INTERCEPTAR (último avistamiento en (32, 9) (hace 3.7s) · coordina flanco 3/6)
+[   74.5] plan        Z20: INTERCEPTAR → PERSEGUIR (último avistamiento en (32, 9) (hace 4.3s))
+[   74.7] senuelo     Superviviente activa un señuelo sonoro (alarma de auto) en (49, 7)
+[   74.7] radio       Activé la alarma de un auto en (49, 7) para alejarlos. Me quedan 0.
+[   74.7] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   74.8] plan        Z21: INTERCEPTAR → PERSEGUIR (último avistamiento en (31, 9) (hace 4.3s))
+[   75.2] evaluacion  Z20 perdió el rastro en (32, 9): busca alrededor
+[   75.2] plan        Z20: PERSEGUIR → INTERCEPTAR (alerta de Z13: Mara en (26, 17) (hace 1.6s) · coordina flanco 6/6)
+[   75.4] plan        Z7: INTERCEPTAR → PERSEGUIR (último avistamiento en (26, 11) (hace 3.9s))
+[   75.5] evaluacion  Z21 perdió el rastro en (31, 9): busca alrededor
+[   75.5] plan        Z21: PERSEGUIR → INTERCEPTAR (último avistamiento en (32, 6) (hace 5.7s) · coordina flanco 1/6)
+[   75.5] plan        Z17: EXPLORAR → INVESTIGAR (oyó carrera en (24, 21))
+[   75.8] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   75.8] plan        Z21: INTERCEPTAR → PERSEGUIR (último avistamiento en (32, 6) (hace 6.0s))
+[   76.2] mensaje     Z17 difunde 'mara' (25, 24): 1 receptores (prof. ≤ 3)
+[   76.2] plan        Z17: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   76.3] mensaje     Z11 difunde 'mara' (25, 25): 1 receptores (prof. ≤ 3)
+[   76.3] plan        Z11: EXPLORAR → PERSEGUIR (ve a Mara)
+[   76.5] mensaje     Z10 difunde 'mara' (26, 25): 1 receptores (prof. ≤ 3)
+[   76.5] plan        Z10: EXPLORAR → INTERCEPTAR (ve a Mara · coordina flanco 2/5)
+[   76.5] mensaje     Z16 difunde 'mara' (26, 25): 1 receptores (prof. ≤ 3)
+[   76.5] plan        Z16: EXPLORAR → INTERCEPTAR (ve a Mara · coordina flanco 2/6)
+[   76.5] plan        Z13: PERSEGUIR → INTERCEPTAR (último avistamiento en (25, 24) (hace 0.3s) · coordina flanco 2/9)
+[   76.7] plan        Z11: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/6)
+[   76.8] evaluacion  Z7 perdió el rastro en (26, 11): busca alrededor
+[   76.8] plan        Z16: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   76.8] evaluacion  Z21 perdió el rastro en (32, 6): busca alrededor
+[   76.8] plan        Z21: PERSEGUIR → INTERCEPTAR (alerta de Z13: Mara en (26, 17) (hace 3.3s) · coordina flanco 5/5)
+[   76.9] plan        Z17: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/6)
+[   77.1] plan        Z19: INTERCEPTAR → PERSEGUIR (alerta de Z13: Mara en (26, 17) (hace 3.6s))
+[   77.4] evaluacion  Z7 perdió el rastro en (28, 9): busca alrededor
+[   77.4] plan        Z7: PERSEGUIR → INTERCEPTAR (último avistamiento en (32, 9) (hace 7.2s) · coordina flanco 1/6)
+[   77.4] ataque      Z16 muerde a Mara (salud 60)
+[   77.5] evaluacion  Z19 perdió el rastro en (26, 17): busca alrededor
+[   77.5] plan        Z19: PERSEGUIR → INTERCEPTAR (alerta de Z21: Mara en (27, 11) (hace 6.0s) · coordina flanco 2/10)
+[   77.9] plan        Z13: INTERCEPTAR → PERSEGUIR (último avistamiento en (25, 24) (hace 1.7s))
+[   77.9] mensaje     Z17 difunde 'mara' (30, 23): 6 receptores (prof. ≤ 3)
+[   77.9] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   78.1] plan        Z7: INTERCEPTAR → PERSEGUIR (último avistamiento en (32, 9) (hace 7.9s))
+[   78.1] mensaje     Z16 difunde 'mara' (30, 23): 4 receptores (prof. ≤ 3)
+[   78.4] plan        Superviviente: DEFENDER → VIGILAR (vigila la puerta del refugio)
+[   78.5] plan        Z18: INTERCEPTAR → PERSEGUIR (último avistamiento en (28, 17) (hace 5.3s))
+[   78.5] evaluacion  Z13 perdió el rastro en (25, 24): busca alrededor
+[   78.8] evaluacion  Z7 perdió el rastro en (32, 9): busca alrededor
+[   78.8] plan        Z7: PERSEGUIR → INTERCEPTAR (alerta de Z13: Mara en (26, 17) (hace 5.2s) · coordina flanco 5/5)
+[   78.9] plan        Z17: INTERCEPTAR → PERSEGUIR (último avistamiento en (30, 23) (hace 1.0s))
+[   79.2] mensaje     Z20 difunde 'mara' (33, 21): 1 receptores (prof. ≤ 3)
+[   79.2] plan        Z20: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   79.5] evaluacion  Z18 perdió el rastro en (28, 17): busca alrededor
+[   79.5] plan        Z18: PERSEGUIR → INTERCEPTAR (alerta de Z20: Mara en (33, 21) (hace 0.3s) · coordina flanco 4/10)
+[   79.5] evaluacion  Z13 perdió el rastro en (24, 20): busca alrededor
+[   79.5] plan        Z13: PERSEGUIR → INTERCEPTAR (alerta de Z16: Mara en (30, 23) (hace 1.4s) · coordina flanco 5/9)
+[   80.0] plan        Superviviente: VIGILAR → ASISTIR (ayuda a instalar la batería)
+[   80.1] evaluacion  Z16 perdió el rastro en (31, 22): busca alrededor
+[   80.1] plan        Z19: INTERCEPTAR → PERSEGUIR (alerta de Z21: Mara en (27, 11) (hace 8.7s))
+[   80.2] evaluacion  Z20 perdió el rastro en (33, 21): busca alrededor
+[   80.2] plan        Z20: PERSEGUIR → INTERCEPTAR (alerta de Z17: Mara en (30, 23) (hace 2.3s) · coordina flanco 5/8)
+[   80.2] evaluacion  Z17 perdió el rastro en (30, 23): busca alrededor
+[   80.3] plan        Z11: INTERCEPTAR → PERSEGUIR (último avistamiento en (29, 23) (hace 2.7s))
+[   80.5] evaluacion  Z19 perdió el rastro en (27, 11): busca alrededor
+[   80.5] plan        Z19: PERSEGUIR → INTERCEPTAR (alerta de Z7: Mara en (32, 9) (hace 10.3s) · coordina flanco 2/6)
+[   80.7] plan        Z8: INTERCEPTAR → PERSEGUIR (alerta de Z13: Mara en (26, 17) (hace 7.2s))
+[   80.8] evaluacion  Z16 perdió el rastro en (29, 23): busca alrededor
+[   80.8] plan        Z16: PERSEGUIR → INTERCEPTAR (último avistamiento en (28, 25) (hace 4.0s) · coordina flanco 2/9)
+[   80.8] plan        Z19: INTERCEPTAR → PERSEGUIR (alerta de Z7: Mara en (32, 9) (hace 10.6s))
+[   80.9] evaluacion  Z17 perdió el rastro en (28, 24): busca alrededor
+[   80.9] plan        Z17: PERSEGUIR → INTERCEPTAR (último avistamiento en (26, 25) (hace 4.3s) · coordina flanco 2/7)
+[   81.1] plan        Superviviente: ASISTIR → DEFENDER (oye golpes de 3 infectados en la puerta)
+[   81.2] plan        Z20: INTERCEPTAR → PERSEGUIR (alerta de Z17: Mara en (30, 23) (hace 3.3s))
+[   81.2] plan        Z17: INTERCEPTAR → PERSEGUIR (último avistamiento en (26, 25) (hace 4.7s))
+[   81.9] evaluacion  Z17 perdió el rastro en (26, 25): busca alrededor
+[   81.9] plan        Z17: PERSEGUIR → INVESTIGAR (oyó carrera en (32, 22))
+[   82.0] evaluacion  Z11 perdió el rastro en (29, 23): busca alrededor
+[   82.4] evaluacion  Z8 perdió el rastro en (26, 17): busca alrededor
+[   82.4] plan        Z8: PERSEGUIR → INTERCEPTAR (alerta de Z7: Mara en (32, 9) (hace 12.2s) · coordina flanco 3/9)
+[   82.8] evaluacion  Z19 perdió el rastro en (32, 9): busca alrededor
+[   83.2] plan        Superviviente: DEFENDER → ASISTIR (ayuda a instalar la batería)
+[   83.4] plan        Z7: INTERCEPTAR → PERSEGUIR (alerta de Z13: Mara en (26, 17) (hace 9.9s))
+[   83.5] evaluacion  Z19 perdió el rastro en (32, 6): busca alrededor
+[   83.5] plan        Z19: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   83.7] plan        Z8: INTERCEPTAR → PERSEGUIR (alerta de Z7: Mara en (32, 9) (hace 13.5s))
+[   83.8] plan        Superviviente: ASISTIR → DEFENDER (oye golpes de 2 infectados en la puerta)
+[   84.3] plan        Superviviente: DEFENDER → ASISTIR (ayuda a instalar la batería)
+[   84.4] escena      ¡Radio activada! La señal abre la ruta de escape.
+[   84.4] radio       ¡Señal enviada! El portón de extracción se abre por 90 s. ¡Corre!
+[   84.4] senuelo     Portón activa un señuelo sonoro (sirena del portón) en (43, 30)
+[   84.4] escena      Escena 5 · Extracción
+[   84.4] evaluacion  Z7 perdió el rastro en (26, 17): busca alrededor
+[   84.4] plan        Z7: PERSEGUIR → INTERCEPTAR (alerta de Z21: Mara en (32, 6) (hace 14.6s) · coordina flanco 2/8)
+[   84.5] mensaje     Z4 difunde 'sonido' (43, 30): 1 receptores (prof. ≤ 3)
+[   84.5] plan        Z4: EXPLORAR → INVESTIGAR (oyó sirena del portón en (43, 30))
+[   84.5] mensaje     Z1 difunde 'sonido' (43, 30): 1 receptores (prof. ≤ 3)
+[   84.5] plan        Z1: EXPLORAR → INVESTIGAR (oyó sirena del portón en (43, 30))
+[   84.6] evaluacion  Z11 perdió el rastro en (27, 25): busca alrededor
+[   84.7] mensaje     Z20 difunde 'mara' (34, 21): 8 receptores (prof. ≤ 3)
+[   84.7] plan        Z20: PERSEGUIR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   84.8] plan        Z10: INTERCEPTAR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   84.8] plan        Z16: INTERCEPTAR → INVESTIGAR (oyó carrera en (33, 21))
+[   84.8] plan        Z18: INTERCEPTAR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   84.8] plan        Superviviente: ASISTIR → VIGILAR (vigila la puerta del refugio)
+[   84.9] plan        Z13: INTERCEPTAR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   84.9] plan        Z11: PERSEGUIR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   84.9] plan        Z17: INVESTIGAR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   84.9] mensaje     Z5 difunde 'mara' (33, 22): 6 receptores (prof. ≤ 3)
+[   84.9] plan        Z5: EXPLORAR → PERSEGUIR (ve a Mara)
+[   85.0] ataque      Z20 muerde a Mara (salud 52)
+[   85.1] plan        Z8: PERSEGUIR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   85.1] plan        Z20: ASEDIAR → PERSEGUIR (ve a Mara)
+[   85.1] plan        Z7: INTERCEPTAR → PERSEGUIR (alerta de Z21: Mara en (32, 6) (hace 15.3s))
+[   85.1] plan        Z10: ASEDIAR → PERSEGUIR (alerta de Z5: Mara en (33, 22) (hace 0.2s))
+[   85.2] evaluacion  Z1 investigó (43, 30): no encontró nada
+[   85.2] plan        Z1: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   85.2] mensaje     Z13 difunde 'sonido' (33, 23): 6 receptores (prof. ≤ 3)
+[   85.2] plan        Z13: ASEDIAR → INVESTIGAR (oyó vidrios rotos en (33, 23))
+[   85.2] ataque      Z10 muerde a Mara (salud 44)
+[   85.2] mensaje     Z11 difunde 'mara' (33, 23): 7 receptores (prof. ≤ 3)
+[   85.2] plan        Z11: ASEDIAR → INTERCEPTAR (ve a Mara · coordina flanco 3/5)
+[   85.2] mensaje     Z17 difunde 'mara' (33, 23): 7 receptores (prof. ≤ 3)
+[   85.2] plan        Z17: ASEDIAR → INTERCEPTAR (ve a Mara · coordina flanco 3/4)
+[   85.3] plan        Z5: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 2/4)
+[   85.4] plan        Superviviente: VIGILAR → DEFENDER (oye golpes de 3 infectados en la puerta)
+[   85.4] mensaje     Z8 difunde 'sonido' (33, 23): 10 receptores (prof. ≤ 3)
+[   85.5] mensaje     Z10 difunde 'mara' (32, 23): 9 receptores (prof. ≤ 3)
+[   85.5] mensaje     Z16 difunde 'sonido' (33, 23): 7 receptores (prof. ≤ 3)
+[   85.5] plan        Z19: EXPLORAR → PERSEGUIR (alerta de Z10: Mara en (32, 23) (hace 0.0s))
+[   85.5] mensaje     Z18 difunde 'mara' (32, 23): 10 receptores (prof. ≤ 3)
+[   85.5] plan        Z18: ASEDIAR → INTERCEPTAR (ve a Mara · coordina flanco 5/8)
+[   85.5] plan        Z1: EXPLORAR → INVESTIGAR (oyó sirena del portón en (43, 30))
+[   85.7] plan        Z22: EXPLORAR → INTERCEPTAR (alerta de Z18: Mara en (32, 23) (hace 0.2s) · coordina flanco 2/2)
+[   85.7] plan        Z8: ASEDIAR → INTERCEPTAR (alerta de Z18: Mara en (32, 23) (hace 0.2s) · coordina flanco 6/10)
+[   85.7] evaluacion  Z20 perdió el rastro en (33, 23): busca alrededor
+[   85.7] plan        Z20: PERSEGUIR → ASEDIAR (Mara se refugió: asedia la puerta)
+[   85.8] plan        Z7: PERSEGUIR → INTERCEPTAR (alerta de Z21: Mara en (32, 6) (hace 16.0s) · coordina flanco 2/4)
+[   85.8] plan        Z16: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   85.8] plan        Z19: PERSEGUIR → INTERCEPTAR (alerta de Z18: Mara en (32, 23) (hace 0.3s) · coordina flanco 2/5)
+[   85.8] plan        Z21: INTERCEPTAR → PERSEGUIR (alerta de Z13: Mara en (26, 17) (hace 12.3s))
+[   85.9] evaluacion  Z1 investigó (43, 30): no encontró nada
+[   85.9] plan        Z1: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   85.9] plan        Z13: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   85.9] ataque      Z5 muerde a Mara (salud 36)
+[   86.2] plan        Z13: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 4/7)
+[   86.3] plan        Z5: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   86.5] plan        Z16: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 3/8)
+[   86.5] mensaje     Z4 difunde 'sonido' (43, 30): 1 receptores (prof. ≤ 3)
+[   86.5] evaluacion  Z4 investigó (43, 30): no encontró nada
+[   86.5] plan        Z4: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   86.5] mensaje     Z1 difunde 'sonido' (43, 30): 1 receptores (prof. ≤ 3)
+[   86.5] plan        Z1: EXPLORAR → INVESTIGAR (oyó sirena del portón en (43, 30))
+[   86.6] mensaje     Z5 difunde 'mara' (37, 25): 7 receptores (prof. ≤ 3)
+[   86.8] evaluacion  Z10 perdió el rastro en (34, 25): busca alrededor
+[   86.8] evaluacion  Z21 perdió el rastro en (26, 17): busca alrededor
+[   86.8] plan        Z21: PERSEGUIR → EXPLORAR (sin evidencias: explora su zona)
+[   86.9] evaluacion  Z1 investigó (43, 30): no encontró nada
+[   86.9] plan        Z1: INVESTIGAR → EXPLORAR (sin evidencias: explora su zona)
+[   86.9] mensaje     Z11 difunde 'mara' (38, 25): 7 receptores (prof. ≤ 3)
+[   87.2] plan        Z4: EXPLORAR → INVESTIGAR (oyó carrera en (40, 25))
+[   87.2] plan        Z1: EXPLORAR → INTERCEPTAR (ve a Mara · coordina flanco 1/6)
+[   87.3] plan        Z5: PERSEGUIR → INTERCEPTAR (ve a Mara · coordina flanco 1/9)
+[   87.5] evaluacion  Z10 perdió el rastro en (32, 23): busca alrededor
+[   87.5] plan        Z10: PERSEGUIR → INTERCEPTAR (alerta de Z5: Mara en (37, 25) (hace 0.9s) · coordina flanco 4/9)
+[   87.5] plan        Z1: INTERCEPTAR → PERSEGUIR (ve a Mara)
+[   87.5] mensaje     Z13 difunde 'mara' (41, 26): 9 receptores (prof. ≤ 3)
+[   87.8] plan        Z7: INTERCEPTAR → EXPLORAR (sin evidencias: explora su zona)
+[   87.8] ataque      Z1 muerde a Mara (salud 28)
+[   88.0] ataque      Z4 muerde a Mara (salud 20)
+[   88.2] plan        Z4: INVESTIGAR → PERSEGUIR (ve a Mara)
+[   88.5] mensaje     Z4 difunde 'mara' (43, 30): 7 receptores (prof. ≤ 3)
+[   88.5] plan        Z18: INTERCEPTAR → PERSEGUIR (último avistamiento en (32, 25) (hace 2.7s))
+[   88.5] evaluacion  Z1 perdió el rastro en (42, 29): busca alrededor
+[   88.8] fin         Mara llegó al punto de extracción. ¡Sobrevivió!
