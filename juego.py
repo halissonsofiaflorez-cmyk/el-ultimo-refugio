@@ -100,7 +100,12 @@ class Juego:
         self.mapa_h = self.alto * self.celda
         self.w = self.mapa_w + PANEL_W
         self.h = self.mapa_h + BARRA_H
-        self.pantalla = pygame.display.set_mode((self.w, self.h), pygame.SCALED | pygame.RESIZABLE)
+        # Todo se dibuja en una superficie de tamaño fijo y luego se escala a la ventana:
+        # así el juego cabe en cualquier pantalla (portátiles 1366x768, escalado de Windows al
+        # 125-150 %) y no depende de un renderizador por hardware.
+        self.pantalla = pygame.Surface((self.w, self.h))
+        self.ventana = self.crear_ventana()
+        self.ox, self.oy, self.esc = 0, 0, 1.0
         self.reloj = pygame.time.Clock()
         self.f = Fuentes()
         self.ui = UI(self.pantalla, self.f)
@@ -170,12 +175,41 @@ class Juego:
         self.piloto = None
         self.iniciar_demo_menu()
 
+    def crear_ventana(self):
+        try:
+            dw, dh = pygame.display.get_desktop_sizes()[0]
+        except (pygame.error, IndexError, AttributeError):
+            dw, dh = 1280, 720
+        escala = min(1.0, dw * 0.96 / self.w, dh * 0.88 / self.h)
+        return pygame.display.set_mode((int(self.w * escala), int(self.h * escala)), pygame.RESIZABLE)
+
+    def presentar(self):
+        """Copia la superficie lógica a la ventana, escalada y centrada."""
+        self.ventana = pygame.display.get_surface()
+        vw, vh = self.ventana.get_size()
+        self.esc = min(vw / self.w, vh / self.h) or 1.0
+        tw, th = max(1, int(self.w * self.esc)), max(1, int(self.h * self.esc))
+        self.ox, self.oy = (vw - tw) // 2, (vh - th) // 2
+        if (tw, th) == (self.w, self.h):
+            self.ventana.blit(self.pantalla, (self.ox, self.oy))
+        else:
+            self.ventana.fill((0, 0, 0))
+            self.ventana.blit(pygame.transform.smoothscale(self.pantalla, (tw, th)), (self.ox, self.oy))
+        pygame.display.flip()
+
+    def a_logico(self, pos):
+        """Coordenadas de la ventana -> coordenadas de la superficie lógica."""
+        return (int((pos[0] - self.ox) / self.esc), int((pos[1] - self.oy) / self.esc))
+
     def guardar(self):
         m = self.mundo
         if m is not None and self.escena_ui == "juego" and m.t > 1:
             etiqueta = f"_{'coord' if m.coordinado else 'aisl'}_{m.algoritmo.replace('*', 'estrella')}"
-            base = m.guardar_registros(os.path.join(AQUI, "logs"), etiqueta)
-            print(f"Registros guardados en {base}_*")
+            try:
+                base = m.guardar_registros(os.path.join(AQUI, "logs"), etiqueta)
+                print(f"Registros guardados en {base}_*")
+            except OSError as e:          # carpeta de solo lectura: el juego sigue igual
+                print(f"No se pudieron guardar los registros: {e}")
 
     def toast(self, texto, col, grande=False):
         self.toasts.append({"texto": texto, "col": col, "t0": self.t_real, "grande": grande})
@@ -195,17 +229,17 @@ class Juego:
                     self.tecla(ev.key)
                 elif ev.type == pygame.MOUSEBUTTONDOWN:
                     if ev.button == 1:
-                        click = ev.pos
+                        click = self.a_logico(ev.pos)
                     elif ev.button == 3:
-                        click_der = ev.pos
+                        click_der = self.a_logico(ev.pos)
                 elif ev.type == pygame.MOUSEWHEEL:
                     self.scroll_log = max(0, self.scroll_log - ev.y * 3)
-            self.ui.nuevo_frame(click)
+            self.ui.nuevo_frame(click, self.a_logico(pygame.mouse.get_pos()))
             if self.escena_ui == "menu":
                 self.frame_menu(dt)
             else:
                 self.frame_juego(dt, click_der)
-            pygame.display.flip()
+            self.presentar()
         self.guardar()
         pygame.quit()
 
@@ -1171,7 +1205,41 @@ def main():
     ap.add_argument("--ancho", type=int, default=C.ANCHO_MAPA)
     ap.add_argument("--alto", type=int, default=C.ALTO_MAPA)
     args = ap.parse_args()
-    Juego(args).ejecutar()
+    if os.name == "nt":
+        try:                               # nitidez con el escalado de pantalla de Windows
+            import ctypes
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except (AttributeError, OSError):
+            pass
+    try:
+        Juego(args).ejecutar()
+    except Exception:
+        informar_error()
+        raise
+
+
+def informar_error():
+    """El .exe no tiene consola: guarda el error en un archivo y lo muestra en una ventana."""
+    import tempfile
+    import traceback
+    detalle = traceback.format_exc()
+    ruta = None
+    for carpeta in (AQUI, tempfile.gettempdir()):
+        try:
+            ruta = os.path.join(carpeta, "error_el_ultimo_refugio.txt")
+            with open(ruta, "w", encoding="utf-8") as f:
+                f.write(detalle)
+            break
+        except OSError:
+            ruta = None
+    if os.name == "nt":
+        try:
+            import ctypes
+            texto = ("El juego se cerró por un error.\n\n" + (f"Detalle guardado en:\n{ruta}\n\n" if ruta else "")
+                     + detalle[-700:])
+            ctypes.windll.user32.MessageBoxW(0, texto, "El último refugio", 0x10)
+        except (AttributeError, OSError):
+            pass
 
 
 if __name__ == "__main__":

@@ -6,14 +6,27 @@ ven y oyen, recuerdan evidencias, planifican rutas con **Dijkstra** o **A\*** so
 de costos, deciden por utilidad, se coordinan con alertas **recursivas** y replanifican cuando el
 entorno cambia (señuelos, barricadas, portón).
 
-## Jugar sin instalar nada (Windows)
+## Cómo jugar (Windows)
 
-1. Descarga **`ElUltimoRefugio.exe`** desde
-   [Releases](https://github.com/halissonsofiaflorez-cmyk/el-ultimo-refugio/releases/latest).
+### Opción A · Ejecutable (sin instalar nada)
+
+1. Descarga **[`ElUltimoRefugio.exe`](https://github.com/halissonsofiaflorez-cmyk/el-ultimo-refugio/releases/latest/download/ElUltimoRefugio.exe)**
+   (Windows 10/11 de 64 bits).
 2. Haz doble clic. Si Windows muestra «Windows protegió su PC», pulsa **Más información → Ejecutar de
    todas formas** (aparece porque el ejecutable no está firmado digitalmente).
 
-Los registros de cada partida se guardan en una carpeta `logs` junto al `.exe`.
+Si Windows dice que **«una directiva de Control de aplicaciones bloqueó este archivo»** (el *Control
+inteligente de aplicaciones* de Windows 11) o el antivirus lo elimina, usa la opción B: Windows bloquea
+programas nuevos sin firma digital, no es un fallo del juego.
+
+### Opción B · Con Python (funciona aunque Windows bloquee el .exe)
+
+1. Instala Python desde https://www.python.org/downloads/ marcando **«Add Python to PATH»**.
+2. Descarga el juego: botón verde **Code → Download ZIP** en esta página, y descomprímelo.
+3. Haz doble clic en **`jugar.bat`** (la primera vez instala Pygame automáticamente).
+
+Si el juego falla al abrir, muestra el error en una ventana y lo guarda en
+`error_el_ultimo_refugio.txt`. Los registros de cada partida se guardan en la carpeta `logs`.
 
 ## Ejecutar desde el código fuente
 

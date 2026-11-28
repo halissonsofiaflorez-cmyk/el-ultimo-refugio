@@ -12,9 +12,9 @@ class UI:
         self.mouse = (0, 0)
         self.sobre_ui = False      # el ratón está sobre algún control
 
-    def nuevo_frame(self, click):
+    def nuevo_frame(self, click, mouse=None):
         self.click = click
-        self.mouse = pygame.mouse.get_pos()
+        self.mouse = mouse if mouse is not None else pygame.mouse.get_pos()
         self.sobre_ui = False
 
     # ------------------------------------------------------------ texto
