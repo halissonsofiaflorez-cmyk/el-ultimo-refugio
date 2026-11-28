@@ -22,21 +22,22 @@ python juego.py                     # semilla 7, agentes coordinados, A*
 python juego.py --semilla 42        # otro mapa (reproducible)
 python juego.py --aislado           # infectados sin comunicación ni coordinación
 python juego.py --dijkstra          # planificar con Dijkstra
+python juego.py --personaje Iván    # jugar como Iván (Luisa queda en la radio)
 python juego.py --ancho 70 --alto 40
 ```
 
 ### Objetivo
 
-Mara debe reunir **medicamentos** (farmacia), **combustible** (gasolinera) y la **batería** (taller),
+La protagonista (**Luisa** o **Iván**, a elección en el menú o con `--personaje`) debe reunir **medicamentos** (farmacia), **combustible** (gasolinera) y la **batería** (taller),
 volver al **refugio**, instalar la batería en la radio (mantener `E`) y llegar a la **extracción**
 mientras el portón está abierto. Se pierde si la salud llega a 0 o si los infectados derriban la
 puerta del refugio.
 
 ### Interfaz
 
-* **Menú de inicio**: Jugar, Ver demostración (la IA controla a Mara), elegir algoritmo
+* **Menú de inicio**: Jugar, Ver demostración (la IA controla a tu personaje), elegir personaje (Luisa o Iván), algoritmo
   (A\* / Dijkstra), infectados coordinados o aislados y la ciudad (semilla).
-* **Se juega con el ratón**: clic en el mapa para caminar (Mara calcula su ruta con A\*), clic sobre un
+* **Se juega con el ratón**: clic en el mapa para caminar (tu personaje calcula su ruta con A\*), clic sobre un
   infectado para ver qué piensa, clic derecho para lanzar un señuelo. Todas las acciones tienen botón
   en la barra inferior (modo de movimiento, señuelo, barricada, instalar) y en el panel (algoritmo,
   coordinación, nodos expandidos, conos de visión, comparación en sombra, demo).
@@ -61,14 +62,14 @@ puerta del refugio.
 | F4 | mostrar nodos expandidos por la última búsqueda del agente seleccionado |
 | F5 | ejecutar A\* y Dijkstra ahora sobre la consulta del agente seleccionado |
 | F6 | conos de visión de todos los infectados |
-| F7 | demostración: la IA controla a Mara |
+| F7 | demostración: la IA controla a tu personaje |
 | F8 | comparación en sombra (cada búsqueda se repite con el otro algoritmo) |
 | Esc o P / R / N | pausa / reiniciar / nueva ciudad |
 
 ### Panel de monitoreo
 
 Para el agente seleccionado muestra objetivo, estado, motivo de la decisión, percepción (si ve a
-Mara, qué oye, qué mensajes recibió), memoria, ruta (dibujada en el mapa), algoritmo, heurística,
+la protagonista, qué oye, qué mensajes recibió), memoria, ruta (dibujada en el mapa), algoritmo, heurística,
 costo, nodos expandidos y generados, reaperturas y tiempo de búsqueda. Además: tabla Dijkstra vs A\*
 con los datos reales de la partida y registro de cambios de plan, mensajes entre agentes y eventos.
 Al salir o reiniciar se guardan los registros en `logs/` (CSV de búsquedas, eventos y resumen).
@@ -108,7 +109,7 @@ refugio/memoria.py           memoria de evidencias, descartes y objetivos
 refugio/comunicacion.py      propagación recursiva y acotada de alertas
 refugio/agentes.py           infectados y superviviente (ciclo percepción → acción)
 refugio/mundo.py             reglas, escenas, eventos, métricas y registros
-refugio/bot.py               piloto automático de Mara (demo y experimentos)
+refugio/bot.py               piloto automático de la protagonista (demo y experimentos)
 pruebas/                     pruebas unitarias y de aceptación
 experimentos/                scripts reproducibles de experimentación
 resultados/                  métricas reales obtenidas

@@ -3,7 +3,7 @@
 Ejecutar:  python juego.py [--semilla 7] [--aislado] [--dijkstra] [--ancho 52 --alto 38]
 
 La lógica del juego y de los agentes está en el paquete `refugio` (independiente de Pygame);
-este archivo solo dibuja, lee el ratón/teclado y traduce las órdenes de la jugadora.
+este archivo solo dibuja, lee el ratón/teclado y traduce las órdenes de la protagonista.
 """
 import argparse
 import math
@@ -32,7 +32,7 @@ BARRA_H = 98
 
 
 class Navegador:
-    """Mover a Mara con un clic: A* sobre el mapa real evitando infectados y barricadas."""
+    """Mover a la protagonista con un clic: A* sobre el mapa real evitando infectados y barricadas."""
 
     def __init__(self):
         self.destino = None
@@ -56,7 +56,7 @@ class Navegador:
         return bool(self.ruta)
 
     def _planificar(self, mundo):
-        m = mundo.mara
+        m = mundo.protagonista
         ocupadas = frozenset(z.celda for z in mundo.infectados)
         bloq = frozenset(mundo.barricadas)
         r = a_estrella(m.celda, self.destino, mundo.grafo.funcion_vecinos(IMPASABLE_HUMANO, bloq | ocupadas))
@@ -68,7 +68,7 @@ class Navegador:
     def direccion(self, mundo, dt):
         if self.destino is None:
             return None
-        m = mundo.mara
+        m = mundo.protagonista
         while self.ruta and self.ruta[0] == m.celda:
             self.ruta.pop(0)
         if m.celda == self.destino:
@@ -103,6 +103,7 @@ class Juego:
         self.ui = UI(self.pantalla, self.f)
         self.semilla = args.semilla
         self.coordinado = not args.aislado
+        self.personaje = args.personaje
         self.algoritmo = "Dijkstra" if args.dijkstra else "A*"
         self.ver_expandidos = True
         self.ver_conos = False
@@ -123,7 +124,7 @@ class Juego:
         self.flash = 0.0
         self.scroll_log = 0
         self.idx_evento = 0
-        self.salud_previa = C.SALUD_MARA
+        self.salud_previa = C.SALUD_PROTAGONISTA
         self.salir = False
         self.mundo = None
         self.vineta = G.crear_vineta(self.mapa_w, self.mapa_h)
@@ -142,14 +143,14 @@ class Juego:
         if self.escena_ui == "juego":
             self.guardar()
         self.mundo = Mundo(self.semilla, self.ancho, self.alto, self.coordinado, self.algoritmo,
-                           comparacion_sombra=self.sombra)
+                           comparacion_sombra=self.sombra, protagonista=self.personaje)
         self.mundo.seleccionado = self.mundo.infectados[0] if self.mundo.infectados else None
         self.fondo = G.pintar_mapa(self.mundo, self.celda, self.f)
         self.piloto = PilotoAutomatico() if demo else None
         self.nav.cancelar()
         self.toasts = []
         self.idx_evento = 0
-        self.salud_previa = C.SALUD_MARA
+        self.salud_previa = C.SALUD_PROTAGONISTA
         self.pausa = False
         self.apuntando = False
         self.auto_instalar = False
@@ -278,7 +279,7 @@ class Juego:
             self.toast("Selecciona un infectado con objetivo para comparar", TENUE)
 
     def alternar_apuntar(self):
-        if self.mundo.mara.senuelos <= 0:
+        if self.mundo.protagonista.senuelos <= 0:
             self.toast("No te quedan señuelos", PELIGRO)
             return
         self.apuntando = not self.apuntando
@@ -347,7 +348,7 @@ class Juego:
                 m.actualizar(C.DT_SIM, e)
                 self.acum -= C.DT_SIM
                 primera = False
-            if m.radio_activa or not m.mara.instalando and self.auto_instalar and not self.cerca_radio():
+            if m.radio_activa or not m.protagonista.instalando and self.auto_instalar and not self.cerca_radio():
                 self.auto_instalar = False
         self.procesar_eventos()
         self.pantalla.fill(FONDO)
@@ -373,22 +374,22 @@ class Juego:
                 self.toast(txt, ACENTO, grande=True)
             elif tipo == "objeto":
                 self.toast(txt, OK)
-            elif tipo == "senuelo" and txt.startswith("Superviviente"):
-                self.toast("El superviviente activó una alarma para distraer a la horda", AVISO)
+            elif tipo == "senuelo" and txt.startswith(m.nombre_superviviente):
+                self.toast(f"{m.nombre_superviviente} activó una alarma para distraer a la horda", AVISO)
             elif tipo == "escena" and "horda" in txt.lower():
                 self.toast(txt, PELIGRO)
-        if m.mara.salud < self.salud_previa:
+        if m.protagonista.salud < self.salud_previa:
             self.flash = 0.35
-        self.salud_previa = m.mara.salud
+        self.salud_previa = m.protagonista.salud
 
     def cerca_radio(self):
         r = self.mundo.ciudad.radio
-        c = self.mundo.mara.celda
+        c = self.mundo.protagonista.celda
         return r is not None and max(abs(c[0] - r[0]), abs(c[1] - r[1])) <= 1
 
     def puede_instalar(self):
         m = self.mundo
-        return (not m.radio_activa and self.cerca_radio() and all(o in m.mara.inventario for o in OBJETOS))
+        return (not m.radio_activa and self.cerca_radio() and all(o in m.protagonista.inventario for o in OBJETOS))
 
     # ================================================================ ratón sobre el mapa
     def celda_en(self, pos):
@@ -430,10 +431,10 @@ class Juego:
 
     def lanzar(self, c):
         m = self.mundo
-        if m.mara.senuelos <= 0:
+        if m.protagonista.senuelos <= 0:
             self.toast("No te quedan señuelos", PELIGRO)
             return
-        if math.hypot(c[0] - m.mara.celda[0], c[1] - m.mara.celda[1]) > C.ALCANCE_LANZAMIENTO or m.grafo.es_opaco(c):
+        if math.hypot(c[0] - m.protagonista.celda[0], c[1] - m.protagonista.celda[1]) > C.ALCANCE_LANZAMIENTO or m.grafo.es_opaco(c):
             self.toast("Fuera de alcance (máx. 10 casillas, no sobre muros)", PELIGRO)
             return
         self.pend_senuelo = c
@@ -453,11 +454,11 @@ class Juego:
             return ((a[0] + (b[0] - a[0]) * z.frac + 0.5) * self.celda, (a[1] + (b[1] - a[1]) * z.frac + 0.5) * self.celda)
         return self.centro(z.celda)
 
-    def pos_mara(self):
-        mara = self.mundo.mara
-        f = mara.fraccion_paso()
-        x = mara.previa[0] + (mara.celda[0] - mara.previa[0]) * f
-        y = mara.previa[1] + (mara.celda[1] - mara.previa[1]) * f
+    def pos_protagonista(self):
+        protagonista = self.mundo.protagonista
+        f = protagonista.fraccion_paso()
+        x = protagonista.previa[0] + (protagonista.celda[0] - protagonista.previa[0]) * f
+        y = protagonista.previa[1] + (protagonista.celda[1] - protagonista.previa[1]) * f
         return ((x + 0.5) * self.celda, (y + 0.5) * self.celda)
 
     def dibujar_mundo(self, decorado):
@@ -528,32 +529,32 @@ class Juego:
                 pygame.draw.line(p, col, (cx - d, cy - d), (cx + d, cy + d), w)
                 pygame.draw.line(p, col, (cx - d, cy + d), (cx + d, cy - d), w)
         if decorado and self.nav.destino is not None and self.piloto is None:
-            pts = [self.pos_mara()] + [self.centro(c) for c in self.nav.ruta]
+            pts = [self.pos_protagonista()] + [self.centro(c) for c in self.nav.ruta]
             for i in range(len(pts) - 1):
                 if i % 2 == 0:
                     pygame.draw.line(p, (120, 230, 255), pts[i], pts[i + 1], 2)
             fx, fy = self.centro(self.nav.destino)
             pygame.draw.line(p, (230, 230, 230), (fx - 3, fy + 6), (fx - 3, fy - 8), 2)
             pygame.draw.polygon(p, (120, 230, 255), [(fx - 2, fy - 8), (fx + 7, fy - 5), (fx - 2, fy - 2)])
-        mpos = self.pos_mara()
+        mpos = self.pos_protagonista()
         p.blit(self.vineta, (0, 0))
-        if decorado:                       # la zona alrededor de Mara queda iluminada
+        if decorado:                       # la zona alrededor de la protagonista queda iluminada
             p.blit(self.foco, (mpos[0] - self.mapa_w, mpos[1] - self.mapa_h))
         hover = self.agente_en(self.ui.mouse) if decorado else None
         for z in m.infectados:
             G.dibujar_infectado(p, self.pos_animada(z), z, self.celda, z is sel, z is hover, self.f, t)
         if m.superviviente:
             G.dibujar_superviviente(p, self.centro(m.superviviente.celda), self.celda, m.superviviente is sel, t,
-                                    self.f if decorado else None)
-        G.dibujar_mara(p, mpos, m.mara, self.celda, t, self.f if decorado else None)
+                                    self.f if decorado else None, m.superviviente.nombre)
+        G.dibujar_protagonista(p, mpos, m.protagonista, self.celda, t, self.f if decorado else None)
         if decorado:
             w = self.celda * 1.8
             barra = pygame.Rect(mpos[0] - w / 2, mpos[1] + self.celda * 0.95, w, 4)
             pygame.draw.rect(p, (60, 16, 16), barra, border_radius=2)
-            pygame.draw.rect(p, OK if m.mara.salud > 40 else PELIGRO,
-                             (barra.x, barra.y, w * max(0, m.mara.salud) / C.SALUD_MARA, 4), border_radius=2)
-            if m.mara.instalando:
-                prog = m.mara.progreso_instalacion / C.TIEMPO_INSTALACION
+            pygame.draw.rect(p, OK if m.protagonista.salud > 40 else PELIGRO,
+                             (barra.x, barra.y, w * max(0, m.protagonista.salud) / C.SALUD_PROTAGONISTA, 4), border_radius=2)
+            if m.protagonista.instalando:
+                prog = m.protagonista.progreso_instalacion / C.TIEMPO_INSTALACION
                 pygame.draw.arc(p, AVISO, pygame.Rect(mpos[0] - 18, mpos[1] - 18, 36, 36), math.pi / 2, math.pi / 2 + prog * 2 * math.pi, 4)
             if self.ver_leyenda or (self.ver_leyenda is None and m.t < 20):
                 self.dibujar_leyenda()
@@ -578,9 +579,10 @@ class Juego:
             self.ver_leyenda = False
         x = r.x + 26
         y = r.y + 40
-        mara = SimpleNamespace(orientacion=(1, 0), modo="caminar", direccion=(0, 0))
-        G.dibujar_mara(p, (x, y), mara, self.celda, t)
-        ui.texto("Tú (Mara): la manejas tú", x + 24, y - 9, (120, 230, 255), self.f.b)
+        protagonista = SimpleNamespace(orientacion=(1, 0), modo="caminar", direccion=(0, 0),
+                                       nombre=self.mundo.nombre_protagonista)
+        G.dibujar_protagonista(p, (x, y), protagonista, self.celda, t)
+        ui.texto(f"{self.mundo.nombre_protagonista}: la manejas tú", x + 24, y - 9, (120, 230, 255), self.f.b)
         y += 32
         filas = [("explorador", "EXPLORAR", "Infectado explorando"), ("perseguidor", "PERSEGUIR", "Infectado persiguiéndote"),
                  ("explorador", "INVESTIGAR", "Infectado investigando un ruido")]
@@ -590,7 +592,7 @@ class Juego:
             ui.texto(txt, x + 24, y - 9, TEXTO, self.f.s)
             y += 28
         G.dibujar_superviviente(p, (x, y), self.celda, False, t)
-        ui.texto("Superviviente (aliado)", x + 24, y - 9, TEXTO, self.f.s)
+        ui.texto(f"{self.mundo.nombre_superviviente}: superviviente (aliado)", x + 24, y - 9, TEXTO, self.f.s)
         y += 26
         G.icono_objeto(p, "bateria", (x, y), 16)
         ui.texto("Objeto que debes recoger", x + 24, y - 9, TEXTO, self.f.s)
@@ -607,15 +609,15 @@ class Juego:
         for i in range(15):
             a = ang - math.radians(C.SEMIANGULO_VISION) + i * math.radians(2 * C.SEMIANGULO_VISION) / 14
             pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-        col = (240, 70, 70, 46) if z.percepcion["ve_mara"] else (255, 250, 210, 26)
+        col = (240, 70, 70, 46) if z.percepcion["ve_protagonista"] else (255, 250, 210, 26)
         pygame.draw.polygon(capa, col, pts)
 
     # ================================================================ HUD sobre el mapa
     def objetivo_actual(self):
         m = self.mundo
-        mara = m.mara
+        protagonista = m.protagonista
         if m.items:
-            c, n = min(m.items.items(), key=lambda kv: (manhattan(kv[0], mara.celda), kv[0]))
+            c, n = min(m.items.items(), key=lambda kv: (manhattan(kv[0], protagonista.celda), kv[0]))
             return c, f"Consigue {NOMBRE_OBJETO[n].lower()} en {LUGAR_OBJETO[n]}"
         if not m.radio_activa:
             if self.cerca_radio():
@@ -632,13 +634,13 @@ class Juego:
         if m.ciudad.radio is None:
             return
         celda_obj, texto = self.objetivo_actual()
-        # marcador del objetivo y flecha desde Mara
+        # marcador del objetivo y flecha desde la protagonista
         cx, cy = self.centro(celda_obj)
         pulso = (t * 1.2) % 1
         capa = pygame.Surface((self.celda * 6, self.celda * 6), pygame.SRCALPHA)
         pygame.draw.circle(capa, (*ACENTO, int(220 * (1 - pulso))), (self.celda * 3, self.celda * 3), self.celda * (0.8 + 2 * pulso), 3)
         self.pantalla.blit(capa, (cx - self.celda * 3, cy - self.celda * 3))
-        mx, my = self.pos_mara()
+        mx, my = self.pos_protagonista()
         dist = math.hypot(cx - mx, cy - my)
         if dist > self.celda * 4:
             G.flecha(self.pantalla, (mx + (cx - mx) / dist * self.celda * 1.1, my + (cy - my) / dist * self.celda * 1.1),
@@ -646,7 +648,7 @@ class Juego:
         # píldora de objetivo
         etiqueta = f"OBJETIVO  ·  {texto}"
         ancho = self.f.b.size(etiqueta)[0] + 28
-        # si Mara está bajo los carteles de arriba a la izquierda, se dibujan abajo
+        # si la protagonista está bajo los carteles de arriba a la izquierda, se dibujan abajo
         abajo = my < 120 and mx < max(ancho, 560) + 30
         y_obj = self.mapa_h - 120 if abajo else 8
         caja = pygame.Rect(10, y_obj, ancho, 28)
@@ -692,14 +694,14 @@ class Juego:
             self.pantalla.blit(capa, (mx - alc - 2, my - alc - 2))
             c = self.celda_en(self.ui.mouse)
             if c is not None:
-                ok = math.hypot(c[0] - m.mara.celda[0], c[1] - m.mara.celda[1]) <= C.ALCANCE_LANZAMIENTO and not m.grafo.es_opaco(c)
+                ok = math.hypot(c[0] - m.protagonista.celda[0], c[1] - m.protagonista.celda[1]) <= C.ALCANCE_LANZAMIENTO and not m.grafo.es_opaco(c)
                 pygame.draw.circle(self.pantalla, OK if ok else PELIGRO, self.centro(c), self.celda * 0.7, 2)
                 pygame.draw.circle(self.pantalla, (250, 214, 80, 70), self.centro(c), C.RADIO_SENUELO * self.celda, 1)
             self.ui.caja((self.mapa_w // 2 - 210, self.mapa_h - 40, 420, 30), (10, 12, 16), radio=14, alfa=215, borde=AVISO)
             ui.texto("Clic: lanzar señuelo  ·  Esc o Q: cancelar", self.mapa_w // 2, self.mapa_h - 25, AVISO, self.f.b, centro=True)
         elif self.piloto is not None:
             ui.caja((self.mapa_w // 2 - 170, self.mapa_h - 40, 340, 30), (10, 12, 16), radio=14, alfa=215, borde=AZUL)
-            ui.texto("DEMOSTRACIÓN · la IA controla a Mara (F7)", self.mapa_w // 2, self.mapa_h - 25, AZUL, self.f.b, centro=True)
+            ui.texto(f"DEMOSTRACIÓN · la IA controla a {m.nombre_protagonista} (F7)", self.mapa_w // 2, self.mapa_h - 25, AZUL, self.f.b, centro=True)
         else:
             c = self.celda_en(self.ui.mouse)
             if c is not None and not self.ui.sobre_ui:
@@ -796,9 +798,9 @@ class Juego:
         y += 16
         if isinstance(sel, Infectado):
             pc = sel.percepcion
-            ve = pc["ve_mara"]
+            ve = pc["ve_protagonista"]
             ui.texto("●", x, y - 1, PELIGRO if ve else APAGADO, self.f.m)
-            ui.texto("Ve a Mara" if ve else "No ve a Mara", x + 16, y, TEXTO if ve else TENUE, self.f.s)
+            ui.texto(f"Ve a {m.nombre_protagonista}" if ve else f"No ve a {m.nombre_protagonista}", x + 16, y, TEXTO if ve else TENUE, self.f.s)
             ui.texto(f"Barricadas conocidas: {len(sel.memoria.barricadas)}", x + ancho, y, TENUE, self.f.s, derecha=True)
             y += 18
             for etiqueta, lista in (("Oye", pc["oye"][-1:]), ("Mensaje", list(pc["mensajes"])[-1:])):
@@ -812,7 +814,8 @@ class Juego:
                 ui.texto("sin evidencias", x, y, APAGADO, self.f.s)
                 y += 16
             for e in reversed(evs):
-                ui.texto(f"{e.tipo:<6} {str(e.celda):<9} {e.fuente:<7} conf {e.confianza:.2f}  t={e.t:.0f}s",
+                tipo = m.nombre_protagonista if e.tipo == "protagonista" else e.tipo
+                ui.texto(f"{tipo:<6} {str(e.celda):<9} {e.fuente:<7} conf {e.confianza:.2f}  t={e.t:.0f}s",
                          x, y, TENUE, self.f.mono_s)
                 y += 15
         else:
@@ -942,7 +945,7 @@ class Juego:
     def dibujar_barra(self):
         m = self.mundo
         ui = self.ui
-        mara = m.mara
+        protagonista = m.protagonista
         y0 = self.mapa_h
         pygame.draw.rect(self.pantalla, PANEL, (0, y0, self.mapa_w, BARRA_H))
         pygame.draw.line(self.pantalla, BORDE, (0, y0), (self.mapa_w, y0))
@@ -959,15 +962,15 @@ class Juego:
         y = y0 + 34
         # salud e integridad
         ui.texto("Salud", 10, y, TENUE, self.f.s)
-        ui.texto(f"{max(0, mara.salud):.0f}", 160, y, TEXTO, self.f.s, derecha=True)
-        ui.barra((10, y + 18, 150, 9), mara.salud / C.SALUD_MARA, OK if mara.salud > 40 else PELIGRO)
+        ui.texto(f"{max(0, protagonista.salud):.0f}", 160, y, TEXTO, self.f.s, derecha=True)
+        ui.barra((10, y + 18, 150, 9), protagonista.salud / C.SALUD_PROTAGONISTA, OK if protagonista.salud > 40 else PELIGRO)
         ui.texto("Puerta refugio", 10, y + 32, TENUE, self.f.s)
         ui.texto(f"{m.integridad:.0f}%", 160, y + 32, TEXTO, self.f.s, derecha=True)
         ui.barra((10, y + 50, 150, 7), m.integridad / C.INTEGRIDAD_REFUGIO, AZUL if m.integridad > 40 else PELIGRO)
         # inventario
         x = 172
         for o in OBJETOS:
-            tiene = o in mara.inventario
+            tiene = o in protagonista.inventario
             caja = pygame.Rect(x, y, 60, 46)
             ui.caja(caja, (34, 38, 48) if tiene else (26, 29, 36), radio=8, borde=COL_OBJETO[o] if tiene else BORDE)
             G.icono_objeto(self.pantalla, o, (caja.centerx, caja.y + 18), 20, apagado=not tiene)
@@ -977,7 +980,7 @@ class Juego:
             x += 63
         # modos de movimiento
         x += 8
-        modo = mara.modo
+        modo = protagonista.modo
         for i, (clave, etiqueta, ayuda_col) in enumerate((("sigilo", "Sigilo", (140, 180, 200)), ("caminar", "Caminar", ACENTO),
                                                           ("correr", "Correr", AVISO))):
             if ui.boton((x, y, 62, 46), etiqueta, marcado=(modo == clave), color=ayuda_col, tecla=str(i + 1), fuente=self.f.s):
@@ -986,22 +989,22 @@ class Juego:
         # acciones
         x += 8
         bw = (self.mapa_w - x - 10 - 8) / 3
-        if ui.boton((x, y, bw, 46), f"Señuelo ×{mara.senuelos}", activo=mara.senuelos > 0, marcado=self.apuntando,
+        if ui.boton((x, y, bw, 46), f"Señuelo ×{protagonista.senuelos}", activo=protagonista.senuelos > 0, marcado=self.apuntando,
                     color=AVISO, tecla="Q", fuente=self.f.s,
                     icono=lambda s, c, a: G.icono_altavoz(s, c, 14, AVISO if a else APAGADO)):
             self.alternar_apuntar()
         x += bw + 4
-        if ui.boton((x, y, bw, 46), f"Barricada ×{mara.barricadas}", activo=mara.barricadas > 0, tecla="B", fuente=self.f.s,
+        if ui.boton((x, y, bw, 46), f"Barricada ×{protagonista.barricadas}", activo=protagonista.barricadas > 0, tecla="B", fuente=self.f.s,
                     icono=lambda s, c, a: G.icono_barricada(s, pygame.Rect(c[0] - 6, c[1] - 6, 12, 12))):
             self.pend_barricada = True
         x += bw + 4
         puede = self.puede_instalar()
         r_inst = pygame.Rect(x, y, bw, 46)
-        if ui.boton(r_inst, "Instalar", activo=puede, marcado=mara.instalando or self.auto_instalar, color=OK,
+        if ui.boton(r_inst, "Instalar", activo=puede, marcado=protagonista.instalando or self.auto_instalar, color=OK,
                     tecla="E", fuente=self.f.s, icono=lambda s, c, a: G.icono_objeto(s, "bateria", c, 13, apagado=not a)):
             self.auto_instalar = not self.auto_instalar
-        if mara.progreso_instalacion > 0 and not m.radio_activa:
-            ui.barra((r_inst.x + 6, r_inst.bottom - 8, r_inst.w - 12, 4), mara.progreso_instalacion / C.TIEMPO_INSTALACION, OK)
+        if protagonista.progreso_instalacion > 0 and not m.radio_activa:
+            ui.barra((r_inst.x + 6, r_inst.bottom - 8, r_inst.w - 12, 4), protagonista.progreso_instalacion / C.TIEMPO_INSTALACION, OK)
 
     # ================================================================ superposiciones
     def tarjeta_central(self, w, h, borde=ACENTO):
@@ -1042,7 +1045,7 @@ class Juego:
                  OK if ok else PELIGRO, self.f.g, centro=True)
         ui.parrafo(m.motivo_fin, r.x + 30, r.y + 62, r.w - 60, TEXTO, self.f.m)
         res = m.resumen_metricas()
-        filas = [("Tiempo", f"{m.t:.1f} s"), ("Objetos reunidos", f"{len(m.mara.inventario)}/3"),
+        filas = [("Tiempo", f"{m.t:.1f} s"), ("Objetos reunidos", f"{len(m.protagonista.inventario)}/3"),
                  ("Mordidas recibidas", res["mordidas"]), ("Infectados que te persiguieron", res["perseguidores_unicos"]),
                  ("Mensajes entre infectados", res["mensajes"]), ("Búsquedas de rutas", res["busquedas"])]
         y = r.y + 104
@@ -1094,7 +1097,7 @@ class Juego:
         ui.texto("EL ÚLTIMO REFUGIO", cx + 2, 92, (0, 0, 0), self.f.xl, centro=True)
         ui.texto("EL ÚLTIMO REFUGIO", cx, 90, TEXTO, self.f.xl, centro=True)
         ui.texto("Apocalipsis zombi  ·  agentes inteligentes autónomos  ·  Dijkstra y A*", cx, 134, ACENTO, self.f.m, centro=True)
-        r = pygame.Rect(0, 0, 460, 372)
+        r = pygame.Rect(0, 0, 460, 410)
         r.midtop = (cx, 170)
         ui.caja(r.move(0, 5), (0, 0, 0), radio=18, alfa=120)
         ui.caja(r, PANEL, radio=18, borde=BORDE)
@@ -1103,12 +1106,17 @@ class Juego:
             self.empezar()
             return
         y += 56
-        if ui.boton((r.x + 30, y, r.w - 60, 38), "Ver demostración (la IA juega por Mara)", color=AZUL):
+        if ui.boton((r.x + 30, y, r.w - 60, 38), "Ver demostración (la IA juega por ti)", color=AZUL):
             self.empezar(demo=True)
             return
         y += 54
         ui.texto("OPCIONES", r.x + 30, y, ACENTO, self.f.xs)
         y += 20
+        ui.texto("Personaje", r.x + 30, y + 7, TENUE, self.f.s)
+        op = ui.segmentado((r.x + 150, y, r.w - 180, 30), ["Luisa", "Iván"], self.personaje, (120, 230, 255))
+        if op:
+            self.personaje = op
+        y += 38
         ui.texto("Planificación", r.x + 30, y + 7, TENUE, self.f.s)
         op = ui.segmentado((r.x + 150, y, r.w - 180, 30), ["A*", "Dijkstra"], self.algoritmo, AZUL)
         if op:
@@ -1155,6 +1163,8 @@ def main():
     ap.add_argument("--semilla", type=int, default=7)
     ap.add_argument("--aislado", action="store_true", help="agentes sin comunicación ni coordinación")
     ap.add_argument("--dijkstra", action="store_true", help="planificar con Dijkstra en lugar de A*")
+    ap.add_argument("--personaje", choices=["Luisa", "Iván"], default="Luisa",
+                    help="a quién manejas; el otro personaje es el superviviente de la radio")
     ap.add_argument("--ancho", type=int, default=C.ANCHO_MAPA)
     ap.add_argument("--alto", type=int, default=C.ALTO_MAPA)
     args = ap.parse_args()

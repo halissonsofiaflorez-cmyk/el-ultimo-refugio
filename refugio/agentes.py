@@ -3,7 +3,7 @@
 Ciclo de cada infectado (cada PERIODO_PENSAR s):
   percepción -> memoria -> evaluación del objetivo actual -> decisión (utilidad) ->
   planificación (Dijkstra / A* sobre SU creencia del grafo) -> ejecución (movimiento por pasos)
-El agente nunca lee la posición real de Mara ni la lista de señuelos/barricadas: solo lo que
+El agente nunca lee la posición real de la protagonista ni la lista de señuelos/barricadas: solo lo que
 ve (cono + línea de visión), lo que oye (radio de cada sonido) y lo que otros le transmiten.
 """
 import random
@@ -14,7 +14,7 @@ from .busqueda import ResultadoBusqueda, dijkstra_todos, manhattan
 from .comunicacion import Mensaje
 from .config import (AUTO, ENFRIAMIENTO_ALARMA, HISTERESIS, IMPASABLE_INFECTADO, PERIODO_PENSAR,
                      RADIO_COMUNICACION, SEMIANGULO_VISION, SENTIDO_CERCANO, SENUELOS_SUPERVIVIENTE,
-                     TAU_MARA, TAU_SONIDO, UMBRAL_EVIDENCIA, VEL_INFECTADO, VISIBILIDAD_MARA, VISION)
+                     TAU_PROTAGONISTA, TAU_SONIDO, UMBRAL_EVIDENCIA, VEL_INFECTADO, VISIBILIDAD_PROTAGONISTA, VISION)
 from .memoria import Evidencia, Memoria
 from .percepcion import alcance_auditivo, distancia, puede_ver
 
@@ -66,7 +66,7 @@ class Infectado:
         self.ultimo_sonido = -1
         self.zona_busqueda = None           # (celda, t) tras perder el rastro
         self.sector_casa = mundo.sector_de(celda)
-        self.percepcion = {"ve_mara": False, "oye": [], "mensajes": deque(maxlen=4), "barricadas": []}
+        self.percepcion = {"ve_protagonista": False, "oye": [], "mensajes": deque(maxlen=4), "barricadas": []}
         self.memoria.visitas[self.sector_casa] = mundo.t
 
     @property
@@ -102,14 +102,14 @@ class Infectado:
         p = self.percepcion
         p["oye"] = []
         p["barricadas"] = []
-        mara = mundo.mara
-        alcance = VISION * VISIBILIDAD_MARA[mara.modo]
-        p["ve_mara"] = self.puede_ver(mundo, mara.celda, alcance)
-        if p["ve_mara"]:
-            self.memoria.registrar(Evidencia("mara", mara.celda, t, "vista", 1.0, mara.direccion, "avistamiento"))
+        protagonista = mundo.protagonista
+        alcance = VISION * VISIBILIDAD_PROTAGONISTA[protagonista.modo]
+        p["ve_protagonista"] = self.puede_ver(mundo, protagonista.celda, alcance)
+        if p["ve_protagonista"]:
+            self.memoria.registrar(Evidencia("protagonista", protagonista.celda, t, "vista", 1.0, protagonista.direccion, "avistamiento"))
             if self.cooldown_alerta <= 0:
                 self.cooldown_alerta = 1.5
-                mundo.difundir(self, Mensaje.nuevo("mara", mara.celda, t, 0.9, self.id, mara.direccion))
+                mundo.difundir(self, Mensaje.nuevo("protagonista", protagonista.celda, t, 0.9, self.id, protagonista.direccion))
         for b in mundo.barricadas:
             if b not in self.memoria.barricadas and self.puede_ver(mundo, b):
                 self._descubrir_barricada(mundo, b, "la ve")
@@ -141,7 +141,7 @@ class Infectado:
         if m.id in self.memoria.mensajes_vistos:
             return
         self.memoria.mensajes_vistos.add(m.id)
-        self.percepcion["mensajes"].append(f"{m.tipo} {m.celda} de Z{m.emisor} ({m.saltos} saltos)")
+        self.percepcion["mensajes"].append(f"{'vio a la protagonista' if m.tipo == 'protagonista' else m.tipo} {m.celda} de Z{m.emisor} ({m.saltos} saltos)")
         if m.tipo == "barricada":
             if m.celda not in self.memoria.barricadas:
                 self.memoria.barricadas.add(m.celda)
@@ -163,11 +163,11 @@ class Infectado:
             self.memoria.descartar(ev.celda, t, "sin hallazgos")
             mundo.registrar("evaluacion", f"{self.nombre} investigó {ev.celda}: no encontró nada")
             self.zona_busqueda = (self.objetivo, t)
-        elif self.estado == PERSEGUIR and not self.percepcion["ve_mara"] and ev is not None:
+        elif self.estado == PERSEGUIR and not self.percepcion["ve_protagonista"] and ev is not None:
             self.memoria.descartar(ev.celda, t, "rastro perdido")
             mundo.registrar("evaluacion", f"{self.nombre} perdió el rastro en {ev.celda}: busca alrededor")
             self.zona_busqueda = (self.objetivo, t)
-        elif self.estado == INTERCEPTAR and not self.percepcion["ve_mara"] and ev is not None:
+        elif self.estado == INTERCEPTAR and not self.percepcion["ve_protagonista"] and ev is not None:
             self.t_emboscada += PERIODO_PENSAR
             if self.t_emboscada > 2.5:
                 self.memoria.descartar(ev.celda, t, "emboscada fallida")
@@ -180,9 +180,9 @@ class Infectado:
     def decidir(self, mundo):
         t = mundo.t
         opciones = []
-        ev_m, p_m = self.memoria.mejor("mara", t, TAU_MARA)
+        ev_m, p_m = self.memoria.mejor("protagonista", t, TAU_PROTAGONISTA)
         if ev_m is not None and p_m >= UMBRAL_EVIDENCIA:
-            opciones.append(self._opcion_mara(mundo, ev_m, p_m))
+            opciones.append(self._opcion_protagonista(mundo, ev_m, p_m))
         ev_s, p_s = self.memoria.mejor("sonido", t, TAU_SONIDO)
         if ev_s is not None and p_s >= UMBRAL_EVIDENCIA:
             obj, en_refugio = mundo.objetivo_alcanzable(ev_s.celda)
@@ -197,19 +197,19 @@ class Infectado:
             return actual
         return mejor
 
-    def _opcion_mara(self, mundo, ev, p):
+    def _opcion_protagonista(self, mundo, ev, p):
         obj, en_refugio = mundo.objetivo_alcanzable(ev.celda)
         visible = ev.fuente == "vista" and ev.t >= mundo.t - 1e-6
         u = 90 * p + (10 if visible else 0) - 0.3 * distancia(self.celda, obj)
         hace = mundo.t - ev.t
         if visible:
-            motivo = "ve a Mara"
+            motivo = f"ve a {mundo.nombre_protagonista}"
         elif ev.fuente == "mensaje":
-            motivo = f"alerta de Z{ev.emisor}: Mara en {ev.celda} (hace {hace:.1f}s)"
+            motivo = f"alerta de Z{ev.emisor}: {mundo.nombre_protagonista} en {ev.celda} (hace {hace:.1f}s)"
         else:
             motivo = f"último avistamiento en {ev.celda} (hace {hace:.1f}s)"
         if en_refugio:
-            return Opcion(ASEDIAR, obj, u, "Mara se refugió: asedia la puerta", ev)
+            return Opcion(ASEDIAR, obj, u, f"{mundo.nombre_protagonista} se refugió: asedia la puerta", ev)
         estado = PERSEGUIR
         if mundo.coordinado:
             rango, total = mundo.rango_aproximacion(self, ev.celda)
@@ -292,9 +292,9 @@ class Infectado:
 
     # ================================================================ ejecución
     def mover(self, mundo, dt):
-        mara = mundo.mara
-        if manhattan(self.celda, mara.celda) <= 1:
-            self.orientacion = (mara.celda[0] - self.celda[0], mara.celda[1] - self.celda[1]) if mara.celda != self.celda else self.orientacion
+        protagonista = mundo.protagonista
+        if manhattan(self.celda, protagonista.celda) <= 1:
+            self.orientacion = (protagonista.celda[0] - self.celda[0], protagonista.celda[1] - self.celda[1]) if protagonista.celda != self.celda else self.orientacion
             self.frac = 0.0
             return
         if not self.ruta:
@@ -312,7 +312,7 @@ class Infectado:
             self.necesita_plan = True
             self.t_pensar = 0.0
             return
-        if sig == mara.celda:
+        if sig == protagonista.celda:
             return
         if mundo.coordinado and mundo.ocupada(sig, self):
             self.espera += dt
@@ -339,13 +339,13 @@ class Infectado:
 
 
 class Superviviente:
-    """Superviviente de la radio: vigila la puerta, distrae a la horda y guía a Mara."""
+    """Superviviente de la radio: vigila la puerta, distrae a la horda y guía a la protagonista."""
     tipo_agente = "superviviente"
     id = 0
-    nombre = "Superviviente"
     rol = "superviviente"
 
-    def __init__(self, celda):
+    def __init__(self, celda, nombre="Iván"):
+        self.nombre = nombre
         self.celda = celda
         self.orientacion = (0, 1)
         self.estado = "VIGILAR"
@@ -382,8 +382,8 @@ class Superviviente:
                     self.senuelos -= 1
                     self.enfriamiento = ENFRIAMIENTO_ALARMA
                     mundo.crear_senuelo(celda, "alarma de auto", self)
-                    mundo.radio_a_mara(f"Activé la alarma de un auto en {celda} para alejarlos. Me quedan {self.senuelos}.")
-        elif mundo.mara.instalando:
+                    mundo.radio_a_protagonista(f"Activé la alarma de un auto en {celda} para alejarlos. Me quedan {self.senuelos}.")
+        elif mundo.protagonista.instalando:
             self.estado = "ASISTIR"
             self.motivo = "ayuda a instalar la batería"
         else:
@@ -391,11 +391,11 @@ class Superviviente:
             self.motivo = "vigila la puerta del refugio"
         if anterior != self.estado:
             self.cambios_plan += 1
-            mundo.registrar("plan", f"Superviviente: {anterior} → {self.estado} ({self.motivo})")
+            mundo.registrar("plan", f"{self.nombre} (superviviente): {anterior} → {self.estado} ({self.motivo})")
 
     def elegir_alarma(self, mundo):
         """Dijkstra de fuente única desde la puerta: elige un auto lejano (en costo de ruta) de la
-        puerta y de Mara, para que la horda se aleje sin ir hacia ella."""
+        puerta y de la protagonista, para que la horda se aleje sin ir hacia ella."""
         origen = mundo.ciudad.puntos_ataque[0]
         vecinos = mundo.grafo.funcion_vecinos(IMPASABLE_INFECTADO, frozenset(mundo.barricadas))
         dist, n, ms = dijkstra_todos(origen, vecinos, limite=30)
@@ -407,11 +407,11 @@ class Superviviente:
         pool = con_auto or candidatos
         if not pool:
             return None
-        mara = mundo.mara.celda
+        protagonista = mundo.protagonista.celda
 
         def puntaje(c):
             cerca = sum(1 for z in mundo.infectados if manhattan(z.celda, c) <= 4)
-            return (dist[c] + 0.8 * manhattan(c, mara) - 3 * cerca, -c[0], -c[1])
+            return (dist[c] + 0.8 * manhattan(c, protagonista) - 3 * cerca, -c[0], -c[1])
         mejor = max(pool, key=puntaje)
         self.objetivo = mejor
         self.ultima_busqueda = ResultadoBusqueda("Dijkstra", "fuente única, sin destino", origen, mejor, [],

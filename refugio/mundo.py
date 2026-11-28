@@ -12,14 +12,14 @@ from .agentes import (ASEDIAR, INTERCEPTAR, PERSEGUIR, Infectado, Superviviente,
 from .busqueda import buscar as ejecutar_busqueda
 from .busqueda import manhattan
 from .comunicacion import propagar_alerta
-from .config import (ALCANCE_LANZAMIENTO, DANO_MORDIDA, DANO_PUERTA, DURACION_PORTON,
+from .config import (PERSONAJES, ALCANCE_LANZAMIENTO, DANO_MORDIDA, DANO_PUERTA, DURACION_PORTON,
                      ENFRIAMIENTO_MORDIDA, ESCOMBROS, IMPASABLE_HUMANO, IMPASABLE_INFECTADO,
                      INTEGRIDAD_REFUGIO, INTERIOR, CALLE, MAX_INFECTADOS, PERIODO_REFUERZOS,
                      PORTON, PORTON_ABIERTO, PROFUNDIDAD_ALERTA, PUERTA_METAL, PULSOS_SENUELO,
                      RADIO_COORDINACION, RADIO_SENUELO, RUIDO_BARRICADA, RUIDO_INSTALACION,
-                     RUIDO_MARA, RUIDO_PUERTA_METAL, RUIDO_VIDRIOS, TIEMPO_INSTALACION, VEL_MARA,
+                     RUIDO_PROTAGONISTA, RUIDO_PUERTA_METAL, RUIDO_VIDRIOS, TIEMPO_INSTALACION, VEL_PROTAGONISTA,
                      VIDRIOS)
-from .jugador import Entrada, Mara
+from .jugador import Entrada, Protagonista
 from .mapa import generar_ciudad
 from .percepcion import Sonido, distancia, linea_de_vision
 
@@ -58,7 +58,7 @@ class Acumulado:
 
 class Mundo:
     def __init__(self, semilla=7, ancho=52, alto=38, coordinado=True, algoritmo="A*",
-                 poblar=True, ciudad=None, comparacion_sombra=True):
+                 poblar=True, ciudad=None, comparacion_sombra=True, protagonista="Luisa"):
         self.semilla = semilla
         self.rng = random.Random(semilla)
         self.ciudad = ciudad if ciudad is not None else generar_ciudad(ancho, alto, semilla)
@@ -68,13 +68,15 @@ class Mundo:
         self.algoritmo = algoritmo
         self.comparacion_sombra = comparacion_sombra
         self.seleccionado = None
-        self.mara = Mara(self.ciudad.inicio)
+        self.nombre_protagonista = protagonista
+        self.nombre_superviviente = next((n for n in PERSONAJES if n != protagonista), "Iván")
+        self.protagonista = Protagonista(self.ciudad.inicio, protagonista)
         self.items = dict(self.ciudad.items)
         self.infectados = []
         self._sig_id = 1
         self.superviviente = None
         if self.ciudad.radio is not None:
-            self.superviviente = Superviviente(self._celda_superviviente())
+            self.superviviente = Superviviente(self._celda_superviviente(), self.nombre_superviviente)
         self.sonidos = []
         self._sig_sonido = 0
         self.ultimo_id_sonido = -1
@@ -113,7 +115,8 @@ class Mundo:
         if poblar:
             self.poblar()
         if self.ciudad.radio is not None:
-            self.radio_a_mara("Mara, aquí el refugio. Necesito medicamentos, combustible y la batería del taller.")
+            self.radio_a_protagonista(f"{protagonista}, aquí {self.nombre_superviviente} desde el refugio. "
+                                      "Necesito medicamentos, combustible y la batería del taller.")
 
     # ================================================================ utilidades de mapa
     def _celda_superviviente(self):
@@ -183,11 +186,11 @@ class Mundo:
         return any(z.celda == celda for z in self.infectados if z is not excepto)
 
     # ================================================================ coordinación
-    def rango_aproximacion(self, agente, celda_mara):
+    def rango_aproximacion(self, agente, celda_protagonista):
         grupo = [z for z in self.infectados if z is agente or (
             z.estado in (PERSEGUIR, INTERCEPTAR)
             and distancia(z.celda, agente.celda) <= RADIO_COORDINACION)]
-        grupo.sort(key=lambda z: (manhattan(z.celda, celda_mara), z.id))
+        grupo.sort(key=lambda z: (manhattan(z.celda, celda_protagonista), z.id))
         return grupo.index(agente), len(grupo)
 
     def celda_flanco(self, ev, rango, agente):
@@ -227,7 +230,7 @@ class Mundo:
         self.difusiones += 1
         self.mensajes_enviados += len(enlaces)
         if alcanzados > 1:
-            self.registrar("mensaje", f"{emisor.nombre} difunde alerta de {mensaje.tipo} {mensaje.celda}: "
+            self.registrar("mensaje", f"{emisor.nombre} difunde alerta de {self.nombre_protagonista if mensaje.tipo == 'protagonista' else mensaje.tipo} {mensaje.celda}: "
                                       f"{alcanzados - 1} receptores (prof. ≤ {PROFUNDIDAD_ALERTA})")
         return alcanzados - 1
 
@@ -277,7 +280,7 @@ class Mundo:
         if len(self.eventos_todos) < 30000:
             self.eventos_todos.append(e)
 
-    def radio_a_mara(self, texto):
+    def radio_a_protagonista(self, texto):
         self.mensajes_radio.append((self.t, texto))
         self.registrar("radio", texto)
 
@@ -308,7 +311,7 @@ class Mundo:
 
     # ================================================================ población
     def _celdas_lejanas(self, minimo):
-        m = self.mara.celda
+        m = self.protagonista.celda
         return [c for c in sorted(self.zona_infectados)
                 if manhattan(c, m) >= minimo and self.grafo.terreno(c) in (CALLE, ESCOMBROS, VIDRIOS)
                 and c not in self.ciudad.refugio_interior]
@@ -328,7 +331,7 @@ class Mundo:
             ocupadas.add(c)
             self.agregar_infectado(c, "perseguidor" if i % 3 == 2 else "explorador")
         cruce = self.ciudad.cruce_central
-        if cruce is not None and manhattan(cruce, self.mara.celda) >= 16:
+        if cruce is not None and manhattan(cruce, self.protagonista.celda) >= 16:
             for c in self._grupo_alrededor(cruce, 3, ocupadas):
                 self.agregar_infectado(c, "explorador")
 
@@ -338,7 +341,7 @@ class Mundo:
         vistos = {centro}
         while cola and len(res) < n:
             u = cola.popleft()
-            if u in self.zona_infectados and u not in ocupadas and not self.ocupada(u) and u != self.mara.celda:
+            if u in self.zona_infectados and u not in ocupadas and not self.ocupada(u) and u != self.protagonista.celda:
                 res.append(u)
                 ocupadas.add(u)
             for v in ((u[0] + 1, u[1]), (u[0] - 1, u[1]), (u[0], u[1] + 1), (u[0], u[1] - 1)):
@@ -352,7 +355,7 @@ class Mundo:
         if not self.ciudad.puntos_ataque:
             return
         p = self.ciudad.puntos_ataque[0]
-        medio = ((self.mara.celda[0] + p[0]) / 2, (self.mara.celda[1] + p[1]) / 2)
+        medio = ((self.protagonista.celda[0] + p[0]) / 2, (self.protagonista.celda[1] + p[1]) / 2)
         candidatos = [c for c in self._celdas_lejanas(10)]
         if not candidatos:
             return
@@ -370,7 +373,7 @@ class Mundo:
             return
         self.t_refuerzos = PERIODO_REFUERZOS
         candidatos = [c for c in self._celdas_lejanas(18) if not self.ocupada(c)
-                      and not (distancia(c, self.mara.celda) < 10 and linea_de_vision(self.grafo, c, self.mara.celda))]
+                      and not (distancia(c, self.protagonista.celda) < 10 and linea_de_vision(self.grafo, c, self.protagonista.celda))]
         if candidatos:
             c = self.rng.choice(candidatos)
             z = self.agregar_infectado(c, "perseguidor" if self.rng.random() < 0.4 else "explorador")
@@ -380,7 +383,7 @@ class Mundo:
     def activar_radio(self):
         self.radio_activa = True
         self.registrar("escena", "¡Radio activada! La señal abre la ruta de escape.")
-        self.radio_a_mara("¡Señal enviada! El portón de extracción se abre por 90 s. ¡Corre!")
+        self.radio_a_protagonista("¡Señal enviada! El portón de extracción se abre por 90 s. ¡Corre!")
         self.abrir_porton()
 
     def abrir_porton(self):
@@ -395,16 +398,16 @@ class Mundo:
 
     def _porton(self):
         if self.porton_abierto and self.t >= self.porton_hasta:
-            ocup = [c for c in self.ciudad.porton if c == self.mara.celda or self.ocupada(c)]
+            ocup = [c for c in self.ciudad.porton if c == self.protagonista.celda or self.ocupada(c)]
             if not ocup:
                 for c in self.ciudad.porton:
                     self.grafo.fijar(c, PORTON)
                 self.porton_abierto = False
                 self.reintento_senal = self.t + 20
                 self._calcular_zona()
-                self.radio_a_mara("El portón se cerró. Reenviaré la señal en 20 s.")
+                self.radio_a_protagonista("El portón se cerró. Reenviaré la señal en 20 s.")
         elif self.radio_activa and not self.porton_abierto and self.reintento_senal and self.t >= self.reintento_senal:
-            self.radio_a_mara("Señal reenviada: el portón vuelve a abrirse.")
+            self.radio_a_protagonista("Señal reenviada: el portón vuelve a abrirse.")
             self.abrir_porton()
 
     # ================================================================ paso de simulación
@@ -412,7 +415,7 @@ class Mundo:
         if self.estado != "jugando":
             return
         self.t += dt
-        self._actualizar_mara(dt, entrada or Entrada())
+        self._actualizar_protagonista(dt, entrada or Entrada())
         for s in self.senuelos_activos:
             if self.t >= s["t_sig"] and s["pulsos"] > 0:
                 self.emitir_sonido(s["celda"], s["radio"], 1.0, s["tipo"], s["fuente"])
@@ -431,20 +434,20 @@ class Mundo:
         self.sonidos = [s for s in self.sonidos if self.t - s.t < 1.5]
         self.enlaces = [e for e in self.enlaces if self.t - e[2] < 1.0]
         self._metricas(dt)
-        if self.mara.salud <= 0:
-            self._fin("derrota", "Mara fue alcanzada por los infectados.")
+        if self.protagonista.salud <= 0:
+            self._fin("derrota", f"{self.nombre_protagonista} fue {'alcanzado' if self.nombre_protagonista == 'Iván' else 'alcanzada'} por los infectados.")
         elif self.integridad <= 0:
             self._fin("derrota", "Los infectados derribaron la puerta: el refugio quedó inutilizado.")
-        elif self.mara.celda in self.ciudad.extraccion:
-            self._fin("victoria", "Mara llegó al punto de extracción. ¡Sobrevivió!")
+        elif self.protagonista.celda in self.ciudad.extraccion:
+            self._fin("victoria", f"{self.nombre_protagonista} llegó al punto de extracción. ¡Sobrevivió!")
 
     def _fin(self, estado, motivo):
         self.estado = estado
         self.motivo_fin = motivo
         self.registrar("fin", motivo)
 
-    def _actualizar_mara(self, dt, e):
-        m = self.mara
+    def _actualizar_protagonista(self, dt, e):
+        m = self.protagonista
         m.modo = e.modo
         m.espera = max(m.espera - dt, -1.0)
         m.instalando = False
@@ -455,10 +458,10 @@ class Mundo:
             if g.transitable(dest, IMPASABLE_HUMANO, self.barricadas) and not self.ocupada(dest):
                 m.previa, m.celda, m.direccion = m.celda, dest, e.direccion
                 m.pasos += 1
-                m.duracion_paso = (1 + 0.4 * (g.costo(dest) - 1)) / VEL_MARA[m.modo]
+                m.duracion_paso = (1 + 0.4 * (g.costo(dest) - 1)) / VEL_PROTAGONISTA[m.modo]
                 m.espera = m.duracion_paso
                 terreno = g.terreno(dest)
-                ruido = RUIDO_MARA[m.modo]
+                ruido = RUIDO_PROTAGONISTA[m.modo]
                 tipo = "carrera" if m.modo == "correr" else "pasos"
                 if terreno == VIDRIOS:
                     ruido += RUIDO_VIDRIOS
@@ -472,9 +475,9 @@ class Mundo:
                 if dest in self.items:
                     obj = self.items.pop(dest)
                     m.inventario.add(obj)
-                    self.registrar("objeto", f"Mara recoge: {obj}")
+                    self.registrar("objeto", f"{self.nombre_protagonista} recoge: {obj}")
                     faltan = [o for o in OBJETOS if o not in m.inventario]
-                    self.radio_a_mara(f"¡Bien, {obj}! " + (f"Faltan: {', '.join(faltan)}." if faltan
+                    self.radio_a_protagonista(f"¡Bien, {obj}! " + (f"Faltan: {', '.join(faltan)}." if faltan
                                                           else "Tienes todo: vuelve al refugio e instala la batería."))
         elif not e.direccion and m.espera <= 0:
             m.direccion = (0, 0)
@@ -484,7 +487,7 @@ class Mundo:
             c = e.senuelo_en
             if g.dentro(c) and not g.es_opaco(c) and distancia(c, m.celda) <= ALCANCE_LANZAMIENTO:
                 m.senuelos -= 1
-                self.crear_senuelo(c, "alarma", "Mara")
+                self.crear_senuelo(c, "alarma", self.nombre_protagonista)
         if e.barricada and m.barricadas > 0:
             c = (m.celda[0] + m.orientacion[0], m.celda[1] + m.orientacion[1])
             if (g.transitable(c, IMPASABLE_HUMANO, self.barricadas) and g.terreno(c) in (CALLE, ESCOMBROS, VIDRIOS, INTERIOR)
@@ -507,17 +510,17 @@ class Mundo:
                 elif self.t - self._t_aviso > 4:
                     self._t_aviso = self.t
                     faltan = [o for o in OBJETOS if o not in m.inventario]
-                    self.radio_a_mara(f"Aún faltan: {', '.join(faltan)}.")
+                    self.radio_a_protagonista(f"Aún faltan: {', '.join(faltan)}.")
 
     def _mordidas(self):
-        m = self.mara
+        m = self.protagonista
         for z in self.infectados:
             if manhattan(z.celda, m.celda) <= 1 and z.cooldown_mordida <= 0:
                 z.cooldown_mordida = ENFRIAMIENTO_MORDIDA
                 m.salud -= DANO_MORDIDA
                 m.dano_recibido += DANO_MORDIDA
                 self.metricas["mordidas"] += 1
-                self.registrar("ataque", f"{z.nombre} muerde a Mara (salud {max(0, m.salud):.0f})")
+                self.registrar("ataque", f"{z.nombre} muerde a {self.nombre_protagonista} (salud {max(0, m.salud):.0f})")
 
     def _asedio(self, dt):
         puntos = self.ciudad.puntos_ataque
@@ -530,7 +533,7 @@ class Mundo:
     def _escenas(self):
         if self.ciudad.radio is None:
             return
-        m = self.mara
+        m = self.protagonista
         nueva = self.escena
         far = self.ciudad.lugares.get("farmacia")
         if far and (any(manhattan(m.celda, p) <= 8 for p in far["puertas"]) or "medicamentos" in m.inventario):
@@ -553,7 +556,7 @@ class Mundo:
         persiguiendo = [z for z in self.infectados if z.estado in (PERSEGUIR, INTERCEPTAR)]
         for z in persiguiendo:
             mt["perseguidores"].add(z.id)
-        if mt["t_primera_deteccion"] is None and any(z.percepcion["ve_mara"] for z in self.infectados):
+        if mt["t_primera_deteccion"] is None and any(z.percepcion["ve_protagonista"] for z in self.infectados):
             mt["t_primera_deteccion"] = round(self.t, 2)
         conteo = {}
         for z in self.infectados:
@@ -561,11 +564,11 @@ class Mundo:
         if conteo:
             mt["max_apilados"] = max(mt["max_apilados"], max(conteo.values()))
             mt["t_compartido"] += dt * sum(n - 1 for n in conteo.values())
-        cerca = [z for z in persiguiendo if manhattan(z.celda, self.mara.celda) <= 6]
+        cerca = [z for z in persiguiendo if manhattan(z.celda, self.protagonista.celda) <= 6]
         if len(cerca) >= 2:
             dirs = set()
             for z in cerca:
-                dx, dy = z.celda[0] - self.mara.celda[0], z.celda[1] - self.mara.celda[1]
+                dx, dy = z.celda[0] - self.protagonista.celda[0], z.celda[1] - self.protagonista.celda[1]
                 dirs.add(("E" if dx > 0 else "O") if abs(dx) >= abs(dy) else ("S" if dy > 0 else "N"))
             mt["cobertura_suma"] += len(dirs) * dt
             mt["cobertura_t"] += dt
@@ -582,13 +585,13 @@ class Mundo:
             "max_infectados_misma_celda": mt["max_apilados"],
             "tiempo_celda_compartida_s": round(mt["t_compartido"], 2),
             "direcciones_aproximacion_media": round(mt["cobertura_suma"] / mt["cobertura_t"], 3) if mt["cobertura_t"] else 0,
-            "mordidas": mt["mordidas"], "dano_recibido": self.mara.dano_recibido,
+            "mordidas": mt["mordidas"], "dano_recibido": self.protagonista.dano_recibido,
             "mensajes": self.mensajes_enviados, "difusiones": self.difusiones,
             "cambios_plan": sum(z.cambios_plan for z in self.infectados),
             "busquedas": self.stats["A*"].n + self.stats["Dijkstra"].n,
             "astar_nodos_medios": round(a_n, 1), "astar_ms_medio": round(a_ms, 4),
             "dijkstra_nodos_medios": round(d_n, 1), "dijkstra_ms_medio": round(d_ms, 4),
-            "objetos": len(self.mara.inventario), "radio_activa": self.radio_activa,
+            "objetos": len(self.protagonista.inventario), "radio_activa": self.radio_activa,
             "integridad": round(self.integridad, 1),
         }
 

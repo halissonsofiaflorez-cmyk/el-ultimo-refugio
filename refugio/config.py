@@ -33,16 +33,17 @@ OPACOS = {MURO, PUERTA_REFUGIO, PORTON, PUERTA_METAL}
 IMPASABLE_HUMANO = frozenset({MURO, AUTO, PORTON})
 IMPASABLE_INFECTADO = frozenset({MURO, AUTO, PORTON, PUERTA_REFUGIO})
 
-# ---------------------------------------------------------------- Mara
-SALUD_MARA = 100
-VEL_MARA = {"sigilo": 2.7, "caminar": 4.2, "correr": 6.2}     # celdas / s
-RUIDO_MARA = {"sigilo": 0.0, "caminar": 2.5, "correr": 7.0}   # radio de ruido por paso
-VISIBILIDAD_MARA = {"sigilo": 0.55, "caminar": 1.0, "correr": 1.2}
+# ---------------------------------------------------------------- Protagonista
+PERSONAJES = ("Luisa", "Iván")     # quien no se elige es el superviviente de la radio
+SALUD_PROTAGONISTA = 100
+VEL_PROTAGONISTA = {"sigilo": 2.7, "caminar": 4.2, "correr": 6.2}     # celdas / s
+RUIDO_PROTAGONISTA = {"sigilo": 0.0, "caminar": 2.5, "correr": 7.0}   # radio de ruido por paso
+VISIBILIDAD_PROTAGONISTA = {"sigilo": 0.55, "caminar": 1.0, "correr": 1.2}
 RUIDO_VIDRIOS = 3.0
 RUIDO_PUERTA_METAL = 10.0
 RUIDO_BARRICADA = 4.0
-SENUELOS_MARA = 3
-BARRICADAS_MARA = 3
+SENUELOS_PROTAGONISTA = 3
+BARRICADAS_PROTAGONISTA = 3
 ALCANCE_LANZAMIENTO = 10
 TIEMPO_INSTALACION = 6.0
 RUIDO_INSTALACION = 7.0
@@ -62,7 +63,7 @@ DANO_MORDIDA = 8
 ENFRIAMIENTO_MORDIDA = 1.2
 DANO_PUERTA = 0.8         # integridad por segundo y por infectado asediando
 PERIODO_PENSAR = 0.3
-TAU_MARA = 10.0           # decaimiento de evidencias (s)
+TAU_PROTAGONISTA = 10.0           # decaimiento de evidencias (s)
 TAU_SONIDO = 8.0
 UMBRAL_EVIDENCIA = 0.12
 HISTERESIS = 8.0

@@ -6,12 +6,12 @@
 
 | Métrica | Aislados (media) | Coordinados (media) |
 |---|---|---|
-| Primera detección de Mara (s) | 8.15 | 8.78 |
+| Primera detección de la protagonista (s) | 8.15 | 8.78 |
 | Infectados que llegaron a perseguir/interceptar | 11.80 | 17.90 |
 | Máx. infectados en una misma celda | 4.10 | 1.00 |
 | Tiempo-agente compartiendo celda (s) | 63.05 | 0.00 |
 | Direcciones distintas de aproximación (≤6 celdas) | 1.60 | 1.88 |
-| Mordidas a Mara | 7.90 | 8.30 |
+| Mordidas a la protagonista | 7.90 | 8.30 |
 | Mensajes entre agentes | 0.00 | 347.30 |
 | Cambios de plan | 111.10 | 172.20 |
 | Duración de la partida (s) | 74.40 | 64.13 |

@@ -3,7 +3,7 @@
 Definición formal
 -----------------
 * Vértices V: celdas (x, y) cuyo terreno no pertenece al conjunto de impasables del perfil
-  (un infectado no atraviesa la puerta reforzada del refugio; Mara sí) y que no están en el
+  (un infectado no atraviesa la puerta reforzada del refugio; la protagonista sí) y que no están en el
   conjunto de bloqueos conocidos (barricadas que el agente ya percibió).
 * Aristas E: pares de celdas 4-adyacentes (N, S, E, O) que son ambas vértices. |E| <= 4|V|.
 * Costo c(u, v): costo de ENTRAR a v según el terreno (calle 1, vidrios 2, escombros 3) más

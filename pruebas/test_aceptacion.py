@@ -42,7 +42,7 @@ def simular(mundo, segundos):
 
 class TestSenuelo(unittest.TestCase):
     def setUp(self):
-        # Mara queda encerrada en un muro lejano: nadie puede verla.
+        # La protagonista queda encerrada en un muro lejano: nadie puede verla.
         ciudad = Ciudad.desde_texto(MAPA_CALLES, inicio=(20, 7), semilla=1)
         self.m = Mundo(semilla=1, ciudad=ciudad, poblar=False, coordinado=True)
         self.a = self.m.agregar_infectado((3, 1), "explorador")

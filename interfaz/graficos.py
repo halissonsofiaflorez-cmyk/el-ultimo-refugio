@@ -223,7 +223,7 @@ def dibujar_infectado(surf, pos, z, celda, seleccionado, hover, fuentes, t):
 
 
 def crear_foco(w, h, radio, oscuridad=105):
-    """Capa oscura con un círculo de luz: se centra en Mara para que la vista vaya a ella."""
+    """Capa oscura con un círculo de luz: se centra en la protagonista para que la vista vaya a ella."""
     foco = pygame.Surface((w * 2, h * 2), pygame.SRCALPHA)
     foco.fill((4, 6, 10, oscuridad))
     pasos = 40
@@ -235,17 +235,17 @@ def crear_foco(w, h, radio, oscuridad=105):
     return foco
 
 
-def dibujar_mara(surf, pos, mara, celda, t, fuentes=None):
-    """Mara, la jugadora: más grande, con aura celeste, linterna y la etiqueta TÚ."""
+def dibujar_protagonista(surf, pos, protagonista, celda, t, fuentes=None):
+    """La protagonista (Luisa o Iván): más grande, con aura celeste, linterna y la etiqueta TÚ."""
     r = celda * 0.6
-    ox, oy = _unitario(mara.orientacion)
+    ox, oy = _unitario(protagonista.orientacion)
     px, py = -oy, ox
     largo = celda * 3.6                                    # linterna
     capa = pygame.Surface((largo * 2 + 8, largo * 2 + 8), pygame.SRCALPHA)
     c0 = (largo + 4, largo + 4)
     ang = math.atan2(oy, ox)
     pts = [c0] + [(c0[0] + math.cos(ang + a) * largo, c0[1] + math.sin(ang + a) * largo) for a in (-0.42, -0.2, 0, 0.2, 0.42)]
-    pygame.draw.polygon(capa, (255, 244, 180, 38 if mara.modo != "sigilo" else 14), pts)
+    pygame.draw.polygon(capa, (255, 244, 180, 38 if protagonista.modo != "sigilo" else 14), pts)
     surf.blit(capa, (pos[0] - c0[0], pos[1] - c0[1]))
     pulso = 0.5 + 0.5 * math.sin(t * 4)                    # aura en el suelo
     aura = pygame.Surface((int(r * 4), int(r * 4)), pygame.SRCALPHA)
@@ -254,10 +254,10 @@ def dibujar_mara(surf, pos, mara, celda, t, fuentes=None):
     pygame.draw.circle(aura, (150, 240, 255, 230), ac, r * (1.45 + 0.15 * pulso), 2)
     surf.blit(aura, (pos[0] - ac[0], pos[1] - ac[1]))
     sombra(surf, pos, r)
-    alfa = 165 if mara.modo == "sigilo" else 255
+    alfa = 165 if protagonista.modo == "sigilo" else 255
     cuerpo = pygame.Surface((celda * 3, celda * 3), pygame.SRCALPHA)
     c = (celda * 1.5, celda * 1.5)
-    if mara.modo == "correr" and mara.direccion != (0, 0):
+    if protagonista.modo == "correr" and protagonista.direccion != (0, 0):
         for i in (-1, 0, 1):
             a = (c[0] - ox * r * 1.3 + px * i * r * 0.5, c[1] - oy * r * 1.3 + py * i * r * 0.5)
             b = (a[0] - ox * r * 0.9, a[1] - oy * r * 0.9)
@@ -271,13 +271,20 @@ def dibujar_mara(surf, pos, mara, celda, t, fuentes=None):
     pygame.draw.line(cuerpo, (240, 250, 255, alfa), (c[0] + px * r * 0.6, c[1] + py * r * 0.6),
                      (c[0] - px * r * 0.6, c[1] - py * r * 0.6), 2)
     cabeza = (c[0] + ox * r * 0.2, c[1] + oy * r * 0.2)
-    pygame.draw.circle(cuerpo, (70, 42, 26, alfa), (cabeza[0] - ox * r * 0.2, cabeza[1] - oy * r * 0.2), r * 0.5)
-    pygame.draw.circle(cuerpo, (242, 204, 170, alfa), cabeza, r * 0.42)
-    cola = (cabeza[0] - ox * r * 0.62, cabeza[1] - oy * r * 0.62)
-    pygame.draw.circle(cuerpo, (70, 42, 26, alfa), cola, r * 0.2)
+    if getattr(protagonista, "nombre", "Luisa") == "Iván":
+        # Iván: pelo corto oscuro y barba
+        pygame.draw.circle(cuerpo, (36, 28, 22, alfa), (cabeza[0] - ox * r * 0.1, cabeza[1] - oy * r * 0.1), r * 0.46)
+        pygame.draw.circle(cuerpo, (226, 186, 150, alfa), cabeza, r * 0.4)
+        pygame.draw.circle(cuerpo, (60, 44, 30, alfa), (cabeza[0] + ox * r * 0.22, cabeza[1] + oy * r * 0.22), r * 0.2)
+    else:
+        # Luisa: pelo largo castaño con cola de caballo
+        pygame.draw.circle(cuerpo, (110, 60, 30, alfa), (cabeza[0] - ox * r * 0.2, cabeza[1] - oy * r * 0.2), r * 0.5)
+        pygame.draw.circle(cuerpo, (242, 204, 170, alfa), cabeza, r * 0.42)
+        cola = (cabeza[0] - ox * r * 0.66, cabeza[1] - oy * r * 0.66)
+        pygame.draw.circle(cuerpo, (110, 60, 30, alfa), cola, r * 0.24)
     surf.blit(cuerpo, (pos[0] - c[0], pos[1] - c[1]))
     if fuentes is not None:
-        txt = fuentes.b.render("TÚ · MARA", True, (8, 30, 40))
+        txt = fuentes.b.render(f"TÚ · {getattr(protagonista, 'nombre', 'Luisa').upper()}", True, (8, 30, 40))
         caja = txt.get_rect()
         caja.inflate_ip(12, 2)
         caja.midbottom = (pos[0], pos[1] - r * 1.75)
@@ -287,7 +294,7 @@ def dibujar_mara(surf, pos, mara, celda, t, fuentes=None):
         surf.blit(txt, txt.get_rect(center=caja.center))
 
 
-def dibujar_superviviente(surf, pos, celda, seleccionado, t, fuentes=None):
+def dibujar_superviviente(surf, pos, celda, seleccionado, t, fuentes=None, nombre="Superviviente"):
     r = celda * 0.5
     sombra(surf, pos, r)
     pygame.draw.circle(surf, (20, 16, 6), pos, r + 2)
@@ -297,7 +304,7 @@ def dibujar_superviviente(surf, pos, celda, seleccionado, t, fuentes=None):
     if seleccionado:
         pygame.draw.circle(surf, (255, 255, 255), pos, r * 1.55, 2)
     if fuentes is not None:
-        txt = fuentes.xs.render("Superviviente", True, (40, 30, 0))
+        txt = fuentes.xs.render(f"{nombre} · radio", True, (40, 30, 0))
         caja = txt.get_rect(midtop=(pos[0], pos[1] + r + 3)).inflate(8, 0)
         pygame.draw.rect(surf, (236, 190, 50), caja, border_radius=6)
         surf.blit(txt, txt.get_rect(center=caja.center))

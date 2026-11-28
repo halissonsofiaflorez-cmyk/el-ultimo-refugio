@@ -21,7 +21,7 @@ COL_ESTADO = {"EXPLORAR": (120, 178, 110), "INVESTIGAR": (240, 205, 70), "PERSEG
               "VIGILAR": (250, 220, 90), "DEFENDER": (250, 150, 60), "ASISTIR": (110, 220, 140)}
 ICONO_ESTADO = {"INVESTIGAR": "?", "PERSEGUIR": "!", "INTERCEPTAR": "»", "ASEDIAR": "#"}
 DESC_ESTADO = {"EXPLORAR": "explora su zona", "INVESTIGAR": "investiga un sonido",
-               "PERSEGUIR": "persigue a Mara", "INTERCEPTAR": "corta el paso por un flanco",
+               "PERSEGUIR": "te persigue", "INTERCEPTAR": "corta el paso por un flanco",
                "ASEDIAR": "golpea la puerta del refugio"}
 
 COL_OBJETO = {"medicamentos": (240, 84, 96), "combustible": (244, 168, 52), "bateria": (88, 196, 244)}

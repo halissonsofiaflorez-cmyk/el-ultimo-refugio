@@ -1,4 +1,4 @@
-"""Piloto automático de Mara: sirve para la demostración (F7) y para los experimentos sin
+"""Piloto automático de la protagonista: sirve para la demostración (F7) y para los experimentos sin
 ventana. Juega con un guion fijo (objetos -> radio -> extracción) usando A* con costo extra
 cerca de los infectados que ve en pantalla. No forma parte de la IA evaluada."""
 from .busqueda import a_estrella, manhattan
@@ -15,7 +15,7 @@ class PilotoAutomatico:
         self.usar_senuelos = usar_senuelos
 
     def _meta(self, mundo):
-        m = mundo.mara
+        m = mundo.protagonista
         if mundo.items:
             return min(mundo.items, key=lambda c: (manhattan(c, m.celda), c)), "objeto"
         if not mundo.radio_activa:
@@ -29,7 +29,7 @@ class PilotoAutomatico:
         return m.celda, "esperar"
 
     def entrada(self, mundo, dt):
-        m = mundo.mara
+        m = mundo.protagonista
         meta, tipo = self._meta(mundo)
         cerca = [z for z in mundo.infectados if manhattan(z.celda, m.celda) <= 7
                  and z.estado in ("PERSEGUIR", "INTERCEPTAR")]

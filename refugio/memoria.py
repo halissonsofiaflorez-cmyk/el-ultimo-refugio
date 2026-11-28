@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Evidencia:
-    tipo: str              # "mara" | "sonido"
+    tipo: str              # "protagonista" | "sonido"
     celda: tuple
     t: float               # instante en que ocurrió lo observado
     fuente: str            # "vista" | "oido" | "mensaje"

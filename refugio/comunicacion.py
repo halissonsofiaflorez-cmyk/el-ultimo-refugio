@@ -20,7 +20,7 @@ _ids = count(1)
 
 @dataclass(frozen=True)
 class Mensaje:
-    tipo: str              # "mara" | "sonido" | "barricada"
+    tipo: str              # "protagonista" | "sonido" | "barricada"
     celda: tuple
     t: float
     confianza: float

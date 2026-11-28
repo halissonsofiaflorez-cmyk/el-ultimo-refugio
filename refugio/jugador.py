@@ -1,7 +1,7 @@
-"""Mara (jugadora) y la estructura de entrada que recibe el mundo en cada paso."""
+"""La protagonista (Luisa o Iván) y la estructura de entrada que recibe el mundo en cada paso."""
 from dataclasses import dataclass, field
 
-from .config import BARRICADAS_MARA, SALUD_MARA, SENUELOS_MARA
+from .config import BARRICADAS_PROTAGONISTA, SALUD_PROTAGONISTA, SENUELOS_PROTAGONISTA
 
 
 @dataclass
@@ -14,15 +14,16 @@ class Entrada:
 
 
 @dataclass
-class Mara:
+class Protagonista:
     celda: tuple
+    nombre: str = "Luisa"
     previa: tuple = None
     orientacion: tuple = (1, 0)
     direccion: tuple = (0, 0)        # último desplazamiento efectivo
-    salud: float = SALUD_MARA
+    salud: float = SALUD_PROTAGONISTA
     inventario: set = field(default_factory=set)
-    senuelos: int = SENUELOS_MARA
-    barricadas: int = BARRICADAS_MARA
+    senuelos: int = SENUELOS_PROTAGONISTA
+    barricadas: int = BARRICADAS_PROTAGONISTA
     modo: str = "caminar"
     espera: float = 0.0              # tiempo hasta poder dar el siguiente paso
     duracion_paso: float = 0.25

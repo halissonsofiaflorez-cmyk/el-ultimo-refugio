@@ -1,6 +1,6 @@
 """Experimento 2: agentes aislados vs coordinados con la MISMA semilla.
 
-Mara la controla el piloto automático (guion fijo). Lo único que cambia entre condiciones es si
+La protagonista la controla el piloto automático (guion fijo). Lo único que cambia entre condiciones es si
 los infectados se comunican (alertas recursivas), reparten aproximaciones (flancos) y evitan
 compartir celda. Se registran métricas de detección, persecución, concentración y resultado.
 
@@ -57,12 +57,12 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(filas[0].keys()))
         w.writeheader()
         w.writerows(filas)
-    metricas = [("t_primera_deteccion", "Primera detección de Mara (s)"),
+    metricas = [("t_primera_deteccion", "Primera detección de la protagonista (s)"),
                 ("perseguidores_unicos", "Infectados que llegaron a perseguir/interceptar"),
                 ("max_infectados_misma_celda", "Máx. infectados en una misma celda"),
                 ("tiempo_celda_compartida_s", "Tiempo-agente compartiendo celda (s)"),
                 ("direcciones_aproximacion_media", "Direcciones distintas de aproximación (≤6 celdas)"),
-                ("mordidas", "Mordidas a Mara"), ("mensajes", "Mensajes entre agentes"),
+                ("mordidas", "Mordidas a la protagonista"), ("mensajes", "Mensajes entre agentes"),
                 ("cambios_plan", "Cambios de plan"), ("t_simulado", "Duración de la partida (s)")]
     lineas = ["# Experimento 2 · Infectados aislados vs coordinados", "",
               f"* Equipo: `{filas[0]['equipo']}`",

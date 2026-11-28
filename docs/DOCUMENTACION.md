@@ -11,13 +11,13 @@ aceptación. Las cifras provienen de `resultados/` y se pueden regenerar con los
 
 | Escena | Disparador en el código | Comportamiento inteligente observable |
 |---|---|---|
-| 1 · Ciudad silenciosa | inicio de la partida | Los infectados **exploran** por sectores de 8×8 que eligen según su propia memoria de visitas (no conocen la posición de Mara). |
-| 2 · La farmacia | Mara a ≤ 8 celdas de la farmacia | La **puerta metálica** emite un ruido de radio 10. Quien lo oye pasa a INVESTIGAR y, como es un ruido fuerte (radio ≥ 8), **difunde una alerta** recursiva a sus vecinos. |
-| 3 · La horda | Mara tiene 2 objetos | Aparece un grupo de 6 en el cruce entre Mara y el refugio. Los coordinados **reparten aproximaciones** (uno persigue, los demás toman flancos distintos) y penalizan celdas ocupadas para no apilarse. |
-| 4 · El refugio | Mara tiene los 3 objetos | Instalar la batería hace ruido cada 1,5 s; los que lo oyen **asedian** la puerta. Un **señuelo** (de Mara o la alarma de auto del superviviente) más fresco/intenso gana en utilidad y la horda **reconsidera** su objetivo. |
+| 1 · Ciudad silenciosa | inicio de la partida | Los infectados **exploran** por sectores de 8×8 que eligen según su propia memoria de visitas (no conocen la posición de la protagonista). |
+| 2 · La farmacia | La protagonista a ≤ 8 celdas de la farmacia | La **puerta metálica** emite un ruido de radio 10. Quien lo oye pasa a INVESTIGAR y, como es un ruido fuerte (radio ≥ 8), **difunde una alerta** recursiva a sus vecinos. |
+| 3 · La horda | La protagonista tiene 2 objetos | Aparece un grupo de 6 en el cruce entre la protagonista y el refugio. Los coordinados **reparten aproximaciones** (uno persigue, los demás toman flancos distintos) y penalizan celdas ocupadas para no apilarse. |
+| 4 · El refugio | La protagonista tiene los 3 objetos | Instalar la batería hace ruido cada 1,5 s; los que lo oyen **asedian** la puerta. Un **señuelo** (de la protagonista o la alarma de auto del superviviente) más fresco/intenso gana en utilidad y la horda **reconsidera** su objetivo. |
 | 5 · Extracción | radio activada | Se abre el portón por 90 s (con sirena). Cada infectado elige **perseguir, explorar o interceptar** según sus evidencias. |
 
-Desenlace: victoria al pisar la celda de extracción; derrota si la salud de Mara llega a 0 o la
+Desenlace: victoria al pisar la celda de extracción; derrota si la salud de la protagonista llega a 0 o la
 integridad de la puerta del refugio llega a 0 («refugio inutilizado»).
 
 ---
@@ -39,7 +39,7 @@ agente), y `Infectado.mover()` en cada paso de simulación.
 
 ### 2.1 Percepción (local, sin omnisciencia)
 
-* **Visión**: cono de ±65° alrededor de la orientación, alcance 6 celdas (×0,55 si Mara va en
+* **Visión**: cono de ±65° alrededor de la orientación, alcance 6 celdas (×0,55 si la protagonista va en
   sigilo, ×1,2 si corre) y línea de visión de Bresenham bloqueada por muros, puertas y portones.
   Sentido cercano omnidireccional de 1,5 celdas.
 * **Audición**: cada sonido tiene celda, radio e intensidad; se oye si `dist ≤ radio` (×0,6 si hay
@@ -51,7 +51,7 @@ agente), y `Infectado.mover()` en cada paso de simulación.
 ### 2.2 Memoria (`refugio/memoria.py`)
 
 * `evidencias`: (tipo, celda, instante, fuente vista/oído/mensaje, confianza, dirección). Puntaje
-  con decaimiento exponencial `confianza · e^(−edad/τ)`, τ = 10 s (Mara) y 8 s (sonido).
+  con decaimiento exponencial `confianza · e^(−edad/τ)`, τ = 10 s (protagonista) y 8 s (sonido).
 * `descartes`: resultados de evaluación («sin hallazgos», «rastro perdido», «emboscada fallida»,
   «inalcanzable»). Invalidan evidencias anteriores a ≤ 2 celdas.
 * `objetivos`: historial de planes (instante, estado, objetivo, motivo).
@@ -62,7 +62,7 @@ agente), y `Infectado.mover()` en cada paso de simulación.
 
 | Opción | Utilidad |
 |---|---|
-| PERSEGUIR / INTERCEPTAR / ASEDIAR (evidencia de Mara) | `90·p + 10·[visible] − 0,3·dist` |
+| PERSEGUIR / INTERCEPTAR / ASEDIAR (evidencia de la protagonista) | `90·p + 10·[visible] − 0,3·dist` |
 | INVESTIGAR / ASEDIAR (evidencia sonora) | `60·p − 0,4·dist` |
 | EXPLORAR | `10` |
 
@@ -71,14 +71,14 @@ evidencia está dentro del refugio, el objetivo pasa a la puerta y el estado es 
 
 **Coordinación** (solo en modo coordinado): cada perseguidor se ordena por distancia a la evidencia
 entre los infectados cercanos que persiguen; el primero PERSIGUE, el k-ésimo INTERCEPTA en un flanco
-distinto (adelante según la dirección de Mara, laterales, detrás). Además, el costo de las celdas
+distinto (adelante según la dirección de la protagonista, laterales, detrás). Además, el costo de las celdas
 ocupadas (+5) y reservadas (+3) por otros sube, así que las rutas se separan; y no se entra a una
 celda ocupada. Si un agente queda bloqueado 0,6 s, replanifica rodeando a los vecinos detenidos.
 
 ### 2.4 Evaluación y replanificación
 
 Al llegar al objetivo: si investigaba y no halló nada → descarte + búsqueda local; si perseguía y no
-ve a Mara → «rastro perdido»; si emboscaba 2,5 s sin éxito → «emboscada fallida». Se replanifica
+ve a la protagonista → «rastro perdido»; si emboscaba 2,5 s sin éxito → «emboscada fallida». Se replanifica
 cuando cambia el estado, cuando el objetivo se mueve ≥ 2 celdas, cada 0,8 s en persecución si la ruta
 ya no termina en el objetivo, cuando se descubre una barricada en la ruta (por vista, choque o
 mensaje) y tras un atasco. Todos estos cambios se registran en el panel y en `logs/`.
@@ -89,9 +89,9 @@ mensaje) y tras un atasco. Todos estos cambios se registran en el panel y en `lo
 * **Perseguidor**: zona de patrulla más amplia, más rápido al perseguir.
 * **Superviviente de la radio**: percibe cuántos infectados golpean la puerta y la integridad. Si hay
   amenaza, usa **Dijkstra de fuente única** desde la puerta (todas las distancias con costo ≤ 30) para
-  elegir un auto a 12–30 de costo, lejos de Mara y de otros infectados, y activa su alarma (señuelo).
-  También guía a Mara por radio y reenvía la señal si el portón se cierra.
-* **Mara**: jugadora (o piloto automático para la demo y los experimentos).
+  elegir un auto a 12–30 de costo, lejos de la protagonista y de otros infectados, y activa su alarma (señuelo).
+  También guía a la protagonista por radio y reenvía la señal si el portón se cierra.
+* **Protagonista (Luisa o Iván)**: lo maneja la persona que juega (o el piloto automático en la demo y los experimentos). Quien no se elige en el menú es el superviviente de la radio.
 
 ---
 
