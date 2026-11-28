@@ -127,6 +127,8 @@ class Juego:
         self.salir = False
         self.mundo = None
         self.vineta = G.crear_vineta(self.mapa_w, self.mapa_h)
+        self.foco = G.crear_foco(self.mapa_w, self.mapa_h, self.celda * 10)
+        self.ver_leyenda = None          # None: visible los primeros 20 s
         self.semilla_demo = 3
         self.iniciar_demo_menu()
 
@@ -224,6 +226,9 @@ class Juego:
                 self.pausa = not self.pausa
         elif k in (pygame.K_F1, pygame.K_h):
             self.ayuda = not self.ayuda
+        elif k == pygame.K_l:
+            visible = self.ver_leyenda or (self.ver_leyenda is None and m.t < 20)
+            self.ver_leyenda = not visible
         elif k == pygame.K_1:
             self.modo_base = "sigilo"
         elif k == pygame.K_2:
@@ -530,33 +535,69 @@ class Juego:
             fx, fy = self.centro(self.nav.destino)
             pygame.draw.line(p, (230, 230, 230), (fx - 3, fy + 6), (fx - 3, fy - 8), 2)
             pygame.draw.polygon(p, (120, 230, 255), [(fx - 2, fy - 8), (fx + 7, fy - 5), (fx - 2, fy - 2)])
+        mpos = self.pos_mara()
+        p.blit(self.vineta, (0, 0))
+        if decorado:                       # la zona alrededor de Mara queda iluminada
+            p.blit(self.foco, (mpos[0] - self.mapa_w, mpos[1] - self.mapa_h))
         hover = self.agente_en(self.ui.mouse) if decorado else None
         for z in m.infectados:
             G.dibujar_infectado(p, self.pos_animada(z), z, self.celda, z is sel, z is hover, self.f, t)
         if m.superviviente:
-            G.dibujar_superviviente(p, self.centro(m.superviviente.celda), self.celda, m.superviviente is sel, t)
-        mpos = self.pos_mara()
-        G.dibujar_mara(p, mpos, m.mara, self.celda, t)
+            G.dibujar_superviviente(p, self.centro(m.superviviente.celda), self.celda, m.superviviente is sel, t,
+                                    self.f if decorado else None)
+        G.dibujar_mara(p, mpos, m.mara, self.celda, t, self.f if decorado else None)
         if decorado:
-            pygame.draw.circle(p, (120, 230, 255), mpos, self.celda * (0.78 + 0.08 * math.sin(t * 5)), 1)
-            if m.t < 6:
-                ui_t = self.f.xs.render("TÚ", True, (120, 230, 255))
-                p.blit(ui_t, ui_t.get_rect(midbottom=(mpos[0], mpos[1] - self.celda * 1.05)))
-            w = self.celda * 1.6
-            barra = pygame.Rect(mpos[0] - w / 2, mpos[1] - self.celda * 0.95, w, 4)
+            w = self.celda * 1.8
+            barra = pygame.Rect(mpos[0] - w / 2, mpos[1] + self.celda * 0.95, w, 4)
             pygame.draw.rect(p, (60, 16, 16), barra, border_radius=2)
             pygame.draw.rect(p, OK if m.mara.salud > 40 else PELIGRO,
                              (barra.x, barra.y, w * max(0, m.mara.salud) / C.SALUD_MARA, 4), border_radius=2)
             if m.mara.instalando:
                 prog = m.mara.progreso_instalacion / C.TIEMPO_INSTALACION
-                pygame.draw.arc(p, AVISO, pygame.Rect(mpos[0] - 14, mpos[1] - 14, 28, 28), math.pi / 2, math.pi / 2 + prog * 2 * math.pi, 4)
-        p.blit(self.vineta, (0, 0))
+                pygame.draw.arc(p, AVISO, pygame.Rect(mpos[0] - 18, mpos[1] - 18, 36, 36), math.pi / 2, math.pi / 2 + prog * 2 * math.pi, 4)
+            if self.ver_leyenda or (self.ver_leyenda is None and m.t < 20):
+                self.dibujar_leyenda()
         if decorado and self.flash > 0:
             self.flash -= 1 / C.FPS
             rojo = pygame.Surface((self.mapa_w, self.mapa_h), pygame.SRCALPHA)
             alfa = max(0, min(255, int(400 * self.flash)))
             pygame.draw.rect(rojo, (220, 30, 30, alfa), rojo.get_rect(), 14)
             p.blit(rojo, (0, 0))
+
+    def dibujar_leyenda(self):
+        """Leyenda fija en la esquina inferior derecha del mapa (L para ocultar)."""
+        from types import SimpleNamespace
+        ui = self.ui
+        p = self.pantalla
+        t = self.t_real
+        r = pygame.Rect(0, 0, 236, 234)
+        r.bottomright = (self.mapa_w - 10, self.mapa_h - 10)
+        ui.caja(r, (10, 12, 16), radio=12, alfa=225, borde=BORDE)
+        ui.texto("LEYENDA", r.x + 12, r.y + 8, ACENTO, self.f.xs)
+        if ui.boton((r.right - 58, r.y + 5, 50, 18), "ocultar", fuente=self.f.xs, tecla=None):
+            self.ver_leyenda = False
+        x = r.x + 26
+        y = r.y + 40
+        mara = SimpleNamespace(orientacion=(1, 0), modo="caminar", direccion=(0, 0))
+        G.dibujar_mara(p, (x, y), mara, self.celda, t)
+        ui.texto("Tú (Mara): la manejas tú", x + 24, y - 9, (120, 230, 255), self.f.b)
+        y += 32
+        filas = [("explorador", "EXPLORAR", "Infectado explorando"), ("perseguidor", "PERSEGUIR", "Infectado persiguiéndote"),
+                 ("explorador", "INVESTIGAR", "Infectado investigando un ruido")]
+        for i, (rol, est, txt) in enumerate(filas):
+            z = SimpleNamespace(rol=rol, estado=est, orientacion=(1, 0), ruta=[], id=i, nombre="")
+            G.dibujar_infectado(p, (x, y), z, self.celda, False, False, self.f, t)
+            ui.texto(txt, x + 24, y - 9, TEXTO, self.f.s)
+            y += 28
+        G.dibujar_superviviente(p, (x, y), self.celda, False, t)
+        ui.texto("Superviviente (aliado)", x + 24, y - 9, TEXTO, self.f.s)
+        y += 26
+        G.icono_objeto(p, "bateria", (x, y), 16)
+        ui.texto("Objeto que debes recoger", x + 24, y - 9, TEXTO, self.f.s)
+        y += 24
+        pygame.draw.circle(p, (120, 230, 255), (x - 5, y), 2)
+        pygame.draw.line(p, (120, 230, 255), (x - 9, y), (x + 9, y), 2)
+        ui.texto("Tu ruta (clic en el mapa)", x + 24, y - 9, TEXTO, self.f.s)
 
     def dibujar_cono(self, capa, z):
         cx, cy = self.pos_animada(z)
@@ -819,8 +860,14 @@ class Juego:
     def tab_algoritmos(self, x, y, ancho):
         m = self.mundo
         ui = self.ui
-        ui.texto("Datos reales de esta partida (incluye la comparación en sombra)", x, y, TENUE, self.f.s)
-        y += 22
+        ui.texto("¿Qué algoritmo trabaja menos? (datos reales de esta partida)", x, y, TEXTO, self.f.s)
+        y += 18
+        pygame.draw.rect(self.pantalla, AZUL, (x, y + 4, 12, 9), border_radius=3)
+        ui.texto("A*", x + 17, y, AZUL, self.f.s)
+        pygame.draw.rect(self.pantalla, ROSA, (x + 46, y + 4, 12, 9), border_radius=3)
+        ui.texto("Dijkstra", x + 63, y, ROSA, self.f.s)
+        ui.texto("barra más corta = menos trabajo", x + ancho, y, TENUE, self.f.s, derecha=True)
+        y += 24
         datos = {}
         for alg in ("A*", "Dijkstra"):
             a, s = m.stats[alg], m.sombra[alg]
@@ -1024,7 +1071,7 @@ class Juego:
         col2 = [("TECLADO", None), ("WASD / flechas", "mover"), ("1 / 2 / 3", "sigilo / caminar / correr"),
                 ("Ctrl / Shift", "mantener: sigilo / correr"), ("Q", "apuntar señuelo"), ("B", "barricada al frente"),
                 ("E", "instalar batería"), ("Tab", "siguiente agente"), ("F2 / F3", "A*-Dijkstra / coordinados"),
-                ("F4 F5 F6", "nodos · comparar · visión"), ("F7 / F8", "demo IA / sombra"), ("Esc / P", "pausa")]
+                ("F4 F5 F6", "nodos · comparar · visión"), ("F7 / F8", "demo IA / sombra"), ("L", "mostrar/ocultar leyenda"), ("Esc / P", "pausa")]
         for col_items, cx in ((col1, r.x + 30), (col2, r.x + 330)):
             y = r.y + 96
             for k, v in col_items:

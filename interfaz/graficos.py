@@ -8,10 +8,10 @@ from refugio import config as C
 
 from .estilo import COL_ESTADO, COL_OBJETO, ICONO_ESTADO, aclarar, oscurecer
 
-ASFALTO = (50, 54, 61)
-ACERA = (74, 77, 84)
+ASFALTO = (62, 66, 74)
+ACERA = (92, 95, 102)
 INTERIOR = (104, 88, 70)
-TECHOS = [(70, 76, 92), (88, 74, 70), (64, 84, 78), (92, 86, 70), (78, 70, 90), (70, 82, 96), (96, 80, 80)]
+TECHOS = [(44, 48, 60), (56, 46, 44), (40, 54, 50), (58, 54, 42), (50, 44, 58), (42, 52, 62), (60, 48, 48)]
 COLORES_AUTO = [(150, 48, 48), (52, 92, 150), (200, 200, 205), (60, 120, 80), (180, 150, 60), (40, 40, 46)]
 CALLES = (C.CALLE, C.ESCOMBROS, C.VIDRIOS)
 
@@ -64,10 +64,10 @@ def pintar_mapa(mundo, celda, fuentes):
                                      (-1, 0, pygame.Rect(r.x, r.y, 3, celda)), (1, 0, pygame.Rect(r.right - 3, r.y, 3, celda))):
                     if es_muro(x + dx, y + dy):
                         pygame.draw.rect(suelo, ACERA, rr)          # acera junto a los edificios
-                if rng.random() < 0.18:
-                    pygame.draw.circle(suelo, (44, 47, 53), (r.x + rng.randint(3, celda - 3), r.y + rng.randint(3, celda - 3)), 1)
+                if rng.random() < 0.06:
+                    pygame.draw.circle(suelo, (56, 59, 66), (r.x + rng.randint(3, celda - 3), r.y + rng.randint(3, celda - 3)), 1)
             if t == C.ESCOMBROS:
-                for _ in range(4):
+                for _ in range(2):
                     c = rng.choice([(118, 104, 88), (96, 88, 78), (134, 120, 100)])
                     pygame.draw.circle(suelo, c, (r.x + rng.randint(3, celda - 3), r.y + rng.randint(3, celda - 3)), rng.randint(1, 3))
             elif t == C.VIDRIOS:
@@ -163,75 +163,144 @@ def crear_vineta(w, h):
 # ------------------------------------------------------------------ personajes
 def sombra(surf, pos, r):
     s = pygame.Surface((int(r * 2.4), int(r * 1.3)), pygame.SRCALPHA)
-    pygame.draw.ellipse(s, (0, 0, 0, 80), s.get_rect())
+    pygame.draw.ellipse(s, (0, 0, 0, 90), s.get_rect())
     surf.blit(s, (pos[0] - r * 1.2 + 2, pos[1] - r * 0.3 + r * 0.6))
 
 
+def _unitario(v):
+    n = math.hypot(v[0], v[1]) or 1
+    return v[0] / n, v[1] / n
+
+
 def dibujar_infectado(surf, pos, z, celda, seleccionado, hover, fuentes, t):
-    r = celda * (0.46 if z.rol == "perseguidor" else 0.40)
-    sombra(surf, pos, r)
-    ox, oy = z.orientacion
-    n = math.hypot(ox, oy) or 1
-    ox, oy = ox / n, oy / n
-    px, py = -oy, ox
-    piel = (128, 160, 104) if z.rol == "explorador" else (110, 136, 86)
-    ropa = (82, 88, 104) if z.rol == "explorador" else (120, 44, 44)
-    vaiven = math.sin(t * 8 + z.id) * 0.18 if z.ruta else 0
-    for lado in (-1, 1):                                   # brazos estirados al frente
-        base = (pos[0] + px * r * 0.62 * lado, pos[1] + py * r * 0.62 * lado)
-        largo = r * (1.15 + vaiven * lado)
-        punta = (base[0] + ox * largo, base[1] + oy * largo)
-        pygame.draw.line(surf, oscurecer(piel, 0.2), base, punta, max(2, int(celda * 0.16)))
+    """Infectado: cabeza verde con ojos rojos, brazos estirados y un anillo en el suelo
+    cuyo color indica su estado (verde explora, amarillo investiga, rojo persigue...)."""
+    perseguidor = z.rol == "perseguidor"
+    r = celda * (0.52 if perseguidor else 0.45)
     estado = COL_ESTADO.get(z.estado, (200, 200, 200))
+    anillo = pygame.Surface((int(r * 3.2), int(r * 2.0)), pygame.SRCALPHA)
+    pygame.draw.ellipse(anillo, (*estado, 70), anillo.get_rect())
+    pygame.draw.ellipse(anillo, (*estado, 230), anillo.get_rect(), 3)
+    surf.blit(anillo, anillo.get_rect(center=(pos[0], pos[1] + r * 0.35)))
+    ox, oy = _unitario(z.orientacion)
+    px, py = -oy, ox
+    piel = (104, 168, 84) if not perseguidor else (126, 150, 70)
+    ropa = (70, 66, 60) if not perseguidor else (138, 38, 38)
+    vaiven = math.sin(t * 8 + z.id) * 0.2 if z.ruta else 0
+    for lado in (-1, 1):                                   # brazos estirados al frente
+        base = (pos[0] + px * r * 0.7 * lado, pos[1] + py * r * 0.7 * lado)
+        largo = r * (1.25 + vaiven * lado)
+        punta = (base[0] + ox * largo, base[1] + oy * largo)
+        pygame.draw.line(surf, (20, 26, 18), base, punta, max(3, int(celda * 0.24)))
+        pygame.draw.line(surf, piel, base, punta, max(2, int(celda * 0.15)))
+    pygame.draw.circle(surf, (14, 16, 12), pos, r + 1)
     pygame.draw.circle(surf, ropa, pos, r)
-    pygame.draw.circle(surf, estado, pos, r, 2)
-    cabeza = (pos[0] + ox * r * 0.12, pos[1] + oy * r * 0.12)
-    pygame.draw.circle(surf, piel, cabeza, r * 0.55)
-    pygame.draw.circle(surf, oscurecer(piel, 0.4), cabeza, r * 0.55, 1)
+    for i in range(3):                                     # ropa rasgada
+        a = z.id * 1.7 + i * 2.1
+        pygame.draw.line(surf, oscurecer(ropa, 0.45), (pos[0] + math.cos(a) * r * 0.4, pos[1] + math.sin(a) * r * 0.4),
+                         (pos[0] + math.cos(a) * r * 0.9, pos[1] + math.sin(a) * r * 0.9), 1)
+    cabeza = (pos[0] + ox * r * 0.18, pos[1] + oy * r * 0.18)
+    rc = r * 0.6
+    pygame.draw.circle(surf, piel, cabeza, rc)
+    pygame.draw.circle(surf, (20, 30, 16), cabeza, rc, 1)
+    for lado in (-1, 1):                                   # ojos rojos mirando al frente
+        ojo = (cabeza[0] + ox * rc * 0.45 + px * rc * 0.38 * lado, cabeza[1] + oy * rc * 0.45 + py * rc * 0.38 * lado)
+        pygame.draw.circle(surf, (255, 40, 40), ojo, max(1.5, rc * 0.2))
     if seleccionado or hover:
-        pygame.draw.circle(surf, (255, 255, 255), pos, r + 4, 2)
+        pygame.draw.circle(surf, (255, 255, 255), pos, r * 1.55, 2)
     icono = ICONO_ESTADO.get(z.estado)
     if icono:
-        bx, by = pos[0] + r * 0.9, pos[1] - r * 1.25
-        pygame.draw.circle(surf, (15, 15, 15), (bx + 1, by + 1), 7)
-        pygame.draw.circle(surf, estado, (bx, by), 7)
-        txt = fuentes.xs.render(icono, True, (20, 20, 20))
+        bx, by = pos[0] + r * 0.95, pos[1] - r * 1.35
+        pygame.draw.circle(surf, (10, 10, 10), (bx + 1, by + 1), 8)
+        pygame.draw.circle(surf, estado, (bx, by), 8)
+        txt = fuentes.b.render(icono, True, (15, 15, 15))
         surf.blit(txt, txt.get_rect(center=(bx, by)))
     if seleccionado or hover:
-        etiqueta = fuentes.xs.render(z.nombre, True, (255, 255, 255))
-        surf.blit(etiqueta, etiqueta.get_rect(midtop=(pos[0], pos[1] + r + 3)))
+        etiqueta = fuentes.xs.render(f"{z.nombre} · {z.rol}", True, (255, 255, 255))
+        caja = etiqueta.get_rect(midtop=(pos[0], pos[1] + r * 1.6))
+        pygame.draw.rect(surf, (0, 0, 0), caja.inflate(8, 2), border_radius=6)
+        surf.blit(etiqueta, caja)
 
 
-def dibujar_mara(surf, pos, mara, celda, t):
-    r = celda * 0.44
+def crear_foco(w, h, radio, oscuridad=105):
+    """Capa oscura con un círculo de luz: se centra en Mara para que la vista vaya a ella."""
+    foco = pygame.Surface((w * 2, h * 2), pygame.SRCALPHA)
+    foco.fill((4, 6, 10, oscuridad))
+    pasos = 40
+    for i in range(pasos, 0, -1):
+        rr = radio * (0.55 + 0.45 * i / pasos)
+        a = int(oscuridad * (i / pasos) ** 1.8)
+        pygame.draw.circle(foco, (4, 6, 10, a), (w, h), int(rr))
+    pygame.draw.circle(foco, (0, 0, 0, 0), (w, h), int(radio * 0.55))
+    return foco
+
+
+def dibujar_mara(surf, pos, mara, celda, t, fuentes=None):
+    """Mara, la jugadora: más grande, con aura celeste, linterna y la etiqueta TÚ."""
+    r = celda * 0.6
+    ox, oy = _unitario(mara.orientacion)
+    px, py = -oy, ox
+    largo = celda * 3.6                                    # linterna
+    capa = pygame.Surface((largo * 2 + 8, largo * 2 + 8), pygame.SRCALPHA)
+    c0 = (largo + 4, largo + 4)
+    ang = math.atan2(oy, ox)
+    pts = [c0] + [(c0[0] + math.cos(ang + a) * largo, c0[1] + math.sin(ang + a) * largo) for a in (-0.42, -0.2, 0, 0.2, 0.42)]
+    pygame.draw.polygon(capa, (255, 244, 180, 38 if mara.modo != "sigilo" else 14), pts)
+    surf.blit(capa, (pos[0] - c0[0], pos[1] - c0[1]))
+    pulso = 0.5 + 0.5 * math.sin(t * 4)                    # aura en el suelo
+    aura = pygame.Surface((int(r * 4), int(r * 4)), pygame.SRCALPHA)
+    ac = (r * 2, r * 2)
+    pygame.draw.circle(aura, (80, 220, 255, int(50 + 40 * pulso)), ac, r * (1.45 + 0.15 * pulso))
+    pygame.draw.circle(aura, (150, 240, 255, 230), ac, r * (1.45 + 0.15 * pulso), 2)
+    surf.blit(aura, (pos[0] - ac[0], pos[1] - ac[1]))
     sombra(surf, pos, r)
-    ox, oy = mara.orientacion
-    alfa = 150 if mara.modo == "sigilo" else 255
-    capa = pygame.Surface((celda * 3, celda * 3), pygame.SRCALPHA)
+    alfa = 165 if mara.modo == "sigilo" else 255
+    cuerpo = pygame.Surface((celda * 3, celda * 3), pygame.SRCALPHA)
     c = (celda * 1.5, celda * 1.5)
     if mara.modo == "correr" and mara.direccion != (0, 0):
-        for i in range(1, 4):
-            pygame.draw.line(capa, (180, 240, 255, 120), (c[0] - ox * r * (1 + i * 0.5) - oy * (i - 2) * 4, c[1] - oy * r * (1 + i * 0.5) - ox * (i - 2) * 4),
-                             (c[0] - ox * r * (1.6 + i * 0.5) - oy * (i - 2) * 4, c[1] - oy * r * (1.6 + i * 0.5) - ox * (i - 2) * 4), 2)
-    mochila = pygame.Rect(0, 0, r * 1.1, r * 1.1)
-    mochila.center = (c[0] - ox * r * 0.7, c[1] - oy * r * 0.7)
-    pygame.draw.rect(capa, (120, 84, 52, alfa), mochila, border_radius=3)
-    pygame.draw.circle(capa, (46, 160, 214, alfa), c, r)
-    pygame.draw.circle(capa, (220, 250, 255, alfa), c, r, 2)
-    cabeza = (c[0] + ox * r * 0.15, c[1] + oy * r * 0.15)
-    pygame.draw.circle(capa, (236, 200, 168, alfa), cabeza, r * 0.5)
-    pelo = (cabeza[0] - ox * r * 0.18, cabeza[1] - oy * r * 0.18)
-    pygame.draw.circle(capa, (70, 44, 30, alfa), pelo, r * 0.42)
-    surf.blit(capa, (pos[0] - c[0], pos[1] - c[1]))
+        for i in (-1, 0, 1):
+            a = (c[0] - ox * r * 1.3 + px * i * r * 0.5, c[1] - oy * r * 1.3 + py * i * r * 0.5)
+            b = (a[0] - ox * r * 0.9, a[1] - oy * r * 0.9)
+            pygame.draw.line(cuerpo, (190, 245, 255, 170), a, b, 2)
+    mochila = pygame.Rect(0, 0, r * 1.15, r * 1.0)
+    mochila.center = (c[0] - ox * r * 0.75, c[1] - oy * r * 0.75)
+    pygame.draw.rect(cuerpo, (24, 18, 10, alfa), mochila.inflate(2, 2), border_radius=4)
+    pygame.draw.rect(cuerpo, (150, 100, 56, alfa), mochila, border_radius=4)
+    pygame.draw.circle(cuerpo, (255, 255, 255, alfa), c, r + 2)
+    pygame.draw.circle(cuerpo, (30, 150, 230, alfa), c, r)
+    pygame.draw.line(cuerpo, (240, 250, 255, alfa), (c[0] + px * r * 0.6, c[1] + py * r * 0.6),
+                     (c[0] - px * r * 0.6, c[1] - py * r * 0.6), 2)
+    cabeza = (c[0] + ox * r * 0.2, c[1] + oy * r * 0.2)
+    pygame.draw.circle(cuerpo, (70, 42, 26, alfa), (cabeza[0] - ox * r * 0.2, cabeza[1] - oy * r * 0.2), r * 0.5)
+    pygame.draw.circle(cuerpo, (242, 204, 170, alfa), cabeza, r * 0.42)
+    cola = (cabeza[0] - ox * r * 0.62, cabeza[1] - oy * r * 0.62)
+    pygame.draw.circle(cuerpo, (70, 42, 26, alfa), cola, r * 0.2)
+    surf.blit(cuerpo, (pos[0] - c[0], pos[1] - c[1]))
+    if fuentes is not None:
+        txt = fuentes.b.render("TÚ · MARA", True, (8, 30, 40))
+        caja = txt.get_rect()
+        caja.inflate_ip(12, 2)
+        caja.midbottom = (pos[0], pos[1] - r * 1.75)
+        pygame.draw.rect(surf, (0, 0, 0), caja.move(1, 2), border_radius=8)
+        pygame.draw.rect(surf, (120, 230, 255), caja, border_radius=8)
+        pygame.draw.polygon(surf, (120, 230, 255), [(pos[0] - 5, caja.bottom), (pos[0] + 5, caja.bottom), (pos[0], caja.bottom + 5)])
+        surf.blit(txt, txt.get_rect(center=caja.center))
 
 
-def dibujar_superviviente(surf, pos, celda, seleccionado, t):
-    r = celda * 0.42
+def dibujar_superviviente(surf, pos, celda, seleccionado, t, fuentes=None):
+    r = celda * 0.5
     sombra(surf, pos, r)
-    pygame.draw.circle(surf, (230, 190, 60), pos, r)
-    pygame.draw.circle(surf, (255, 255, 255) if seleccionado else (60, 50, 20), pos, r, 2)
-    pygame.draw.circle(surf, (210, 170, 140), pos, r * 0.5)
-    pygame.draw.arc(surf, (40, 40, 40), pygame.Rect(pos[0] - r * 0.7, pos[1] - r * 0.75, r * 1.4, r * 1.4), 0.3, 2.8, 2)
+    pygame.draw.circle(surf, (20, 16, 6), pos, r + 2)
+    pygame.draw.circle(surf, (236, 190, 50), pos, r)
+    pygame.draw.circle(surf, (214, 172, 140), pos, r * 0.5)
+    pygame.draw.arc(surf, (30, 30, 30), pygame.Rect(pos[0] - r * 0.7, pos[1] - r * 0.75, r * 1.4, r * 1.4), 0.3, 2.8, 3)
+    if seleccionado:
+        pygame.draw.circle(surf, (255, 255, 255), pos, r * 1.55, 2)
+    if fuentes is not None:
+        txt = fuentes.xs.render("Superviviente", True, (40, 30, 0))
+        caja = txt.get_rect(midtop=(pos[0], pos[1] + r + 3)).inflate(8, 0)
+        pygame.draw.rect(surf, (236, 190, 50), caja, border_radius=6)
+        surf.blit(txt, txt.get_rect(center=caja.center))
 
 
 # ------------------------------------------------------------------ íconos
